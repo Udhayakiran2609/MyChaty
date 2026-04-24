@@ -1,0 +1,45 @@
+<div>
+    <div class="register-h3">
+        <h3>Create Your Account</h3>
+    </div>
+    <div class="register-form" ng-keypress="signupenter($event, firstname, lastname, email, password)">
+       <div style="position: relative;">
+            <label for="firstname">First Name*</label><br>
+            <input type="text" placeholder="Enter your firstname" id="firstname" ng-model="firstname" ng-change="firstnamechange(firstname)" ng-click="firstnameclick(password)">
+            <p style="color: red; position: absolute; top: 75px;" ng-if="invalidfirst">Please enter firstname</p>
+       </div>
+       <div style="position: relative;">
+            <label for="lastname">Last Name*</label><br>
+            <input type="text" placeholder="Enter your lastname" id="lastname" ng-model="lastname" ng-change="lastnamechange(lastname)" ng-click="lastnameclick(password)">
+            <p style="color: red; position: absolute; top: 75px;" ng-if="invalidlast">Please enter lastname</p>
+       </div>
+       <div style="position: relative;">
+            <label for="email">Email*</label><br>
+            <input type="email" placeholder="Enter your email" id="email" ng-model="email" ng-change="emailchange(email)" ng-click="emailclick(password)">
+            <p style="color: red; position: absolute; top: 75px;" ng-if="invalidemail">Invalid email</p>
+       </div>
+       <div style="position: relative;">
+            <label for="password">Password*</label><br>
+            <input type="password" placeholder="Enter your password" id="password" ng-model="password" ng-click="focuspassword(email)" ng-change="passwordchange(password)" style="position: relative;">
+            <i class="fa fa-eye" style="    position: absolute;
+            right: 10px;
+            top: 46px;
+            font-size: 19px;" ng-click="hidepassword()" ng-if="whenhidepassword"></i>
+            <i class="fa fa-eye-slash" style="    position: absolute;
+            right: 10px;
+            top: 46px;
+            font-size: 19px;" ng-click="showpassword()" ng-if="whenshowpassword"></i>
+            <p style="color: red; position: absolute; top: 75px;" ng-if="invalidpassword">Enter a strong password Eg. Abcd@123</p>
+       </div>
+    
+       <div>
+          <p style="font-size: 14px;">Aldready have an account? <a href="#!login">Sign in</a></p>
+       </div>
+       <div class="register-signup">
+          <a href="" class="btn" ng-click="signup(firstname, lastname, email, password)" id="signup">Sign Up</a>
+       </div>
+    </div>
+<div class="register-back" ng-click="backBtn()">
+     <a href="#">Back</a> 
+</div>
+</div>

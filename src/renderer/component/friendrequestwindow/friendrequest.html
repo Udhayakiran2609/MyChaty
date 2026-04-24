@@ -1,0 +1,50 @@
+
+    <div style="width: 85%; margin: 10px auto 0;" ng-if="invitefriend">
+        <h2 style="font-weight: 600;">Invite to Mychaty</h2>
+        <div class="childemail" style="position: relative;">
+            <label for="email" style="font-size: 18px; font-weight: 900;">Email Address</label><br>
+            <input type="text" placeholder="Enter email address" id="invite-email" ng-model="inviteemail" ng-change="emailinputchange(inviteemail)" ng-keypress="emaildone($event, inviteemail)">
+            <p style="color: red; position: absolute; top: 75px;" ng-if="emailadresstrue">Invalid email address</p>
+        </div>
+        <hr style="margin-top: 20px;">
+        <div>
+            <p>If the user accepts your request, your profile information (including your status) will be visible to this contact. You can also chat with this contact</p>
+        </div>  
+        <div class="child-btns">
+            <button id="invite-btn" ng-click="inviteBtn(inviteemail)">Invite</button>
+            <button id="cancel-btn" ng-click="cancelInvite()">Cancel</button>
+        </div>
+    </div>
+
+
+
+    <div ng-if="invitationDone" >
+        <div class="sent-request">
+            <div>   
+                <img src="../../assests/invitationsent.png" alt="" style="width: 80px; height: 65px;" ng-if="invitesend"  >
+                <img src="../../assests/sent.png" alt="" style="width: 80px; height: 65px;" ng-if="whensendrequesttrue">
+                <img src="../../assests/friends.png" alt="" style="width: 80px; height: 65px;"   ng-if="whenfriendstrue">
+                <img src="../../assests/sent.png" alt="" style="width: 80px; height: 65px;" ng-if="receiverequesttrue" >
+            </div>
+            <div>
+                <p style="font-size: 18px;" ng-if="invitesend">An invitation has been sent to</p>
+                <p style="font-size: 18px;" ng-if="whensendrequesttrue">You aldready sended a request to</p>
+                <p  style="font-size: 18px; text-align: center;" ng-if="whenfriendstrue">You are aldready a friends</p>
+                <p  style="font-size: 18px; text-align: center;" ng-if="receiverequesttrue" >This user aldready sended a request. please check contact request</p>
+                <h5 style="text-align: center;">{{friendemail}}</h5>
+            </div>
+            <div class="sent-btn" ng-keypress="invitationenter($event)">
+                <button ng-click="sentDone()">Ok</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div style="padding: 33px;" ng-if="addtocontacttrue">
+        <h3>Add <span style="text-transform: capitalize;">{{addtocontact.name}}</span> as Contact</h3>
+        <p>If this user accepts your request, your profile information (including your status) will be visible to the contact. You can also chat with this contact.</p>
+        <div class="child-btns">
+            <button id="invite-btn" ng-click="inviteBtn(addtocontact.email)">Invite</button>
+            <button id="cancel-btn" ng-click="cancelInvite()">Cancel</button>
+        </div>
+    </div>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="mainapp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification</title>
+    <script src="../../release/app/js/app.js"></script>
+</head>
+<body ng-controller="mainController" ng-click="friends(notificationmsg)">
+    <div style="display: flex; height: 84vh; ; align-items: center; width: 90%; margin: 0 auto;" >
+        <div>
+            <img src="../../assests/mychaty500.png" alt="" style="width: 70ox; height: 70px;">
+        </div>
+        <div style="list-style: none; margin-left: 10px; display: flex; flex-direction: column;">
+            <span style="font-weight: 800; font-size: 16px; text-transform: capitalize;">{{notificationmsg.name}}</span>
+            <span>{{notificationmsg.content}}</span>
+        </div>
+
+    </div>
+  <i style="position: absolute; right: 10px; top: 5px; font-size: 20px; cursor: pointer;" ng-click="closewinnotification()">&times;</i>
+</body>
+</html>

@@ -1,0 +1,577 @@
+.nav-bar{
+  width: 100%;
+  height: 50px;
+  background-color: rgb(245, 245, 245);
+  display: flex;
+}
+
+.nav-bar-zoom{
+  width: 80%;
+  height: 50px;
+  background-color: rgb(245, 245, 245);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+.nav-bar-search{
+  display: flex;
+  justify-content: space-around;
+  width: 100px;
+  height: 30px;
+  border: none;
+  outline: none;
+  border-radius: 20px;
+  padding: 5px;
+  background-color: rgb(231, 231, 231);
+
+}
+.nav-bar-search:hover{
+  opacity: 0.6;
+}
+.chaticons{
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.contacticon{
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+}
+.profile{
+  width: 19%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+}
+.active-team{
+color: rgb(51, 106, 255) !important;
+}
+/* profile dropdown */
+
+.profile-dropdown{
+  position: absolute;
+  top: 50px;
+  right: 30px;
+  z-index: 1;
+}
+.dropdown-background{
+  width: 300px;
+  height: 220px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0px 0px 10px rgb(197, 197, 197);
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+.profile-data:hover{
+  background-color: rgb(51, 106, 255);
+  .profile-hover{
+      color: white;
+  }
+}
+.bluebell{
+  color: rgb(51, 106, 255) !important;
+}
+.for-active{
+   background: white !important;
+      box-shadow: 0px 0px 3px grey !important;
+      color: #0159ff !important;
+}
+.messageshover:hover{
+  background-color: rgb(243, 243, 243);
+  border-radius: 10px;
+}
+.readmsg:hover{
+  background-color: rgb(243, 243, 243);
+}
+
+.available{
+
+  color: rgb(23, 216, 23);;
+}
+.busy{
+  color: red;
+}
+.disturb{
+  color: red;
+}
+.away{
+  color: grey
+}
+.out-of-office{
+  color: grey;
+}
+.status-icon{
+  position: relative;
+  top: -10px;
+  left: 32px;
+}
+
+.dropdown-content, .dropdown-content1 {
+  display: none;
+  position: absolute;
+  right: 300px;
+  top: 5px;
+  background-color: #ffffff;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  
+}
+
+.dropdown-content a, .dropdown-content1 a{
+  padding: 10px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover,.dropdown-content1 a:hover {
+  background-color: rgb(51, 106, 255);
+  #span-hover{
+      color: white !important;
+  }
+
+}
+
+.dropdown:hover .dropdown-content {display: block;}
+
+/* Friend list */
+
+.friend-list{
+  height: 94.8vh;
+  background-color: rgb(26, 26, 26);
+  padding: 15px 0;
+  width: 300px;
+}
+
+.team-chat{
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+.plus-icon{
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgb(51, 106, 255);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.plus-icon-contacts{
+ width: 100%;
+  border-radius: 10%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px;
+}
+.forabout{
+  width: 65% !important;
+}
+.hoversearch:hover{
+  color: white !important;
+  background-color: rgb(51, 106, 255);
+}
+
+/* Team chat join dropdown */
+
+.team-chat-join{
+  width: 200px;
+  height: 85px;
+  background-color: white;
+  box-shadow: 0px 0px 10px rgb(197, 197, 197);
+  border-top-right-radius: 10px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  position: absolute;
+  top: 55px;
+  left: 215px;
+  z-index: 1;
+}
+.team-chat-join-contacts{
+  width: 200px;
+  height: 85px;
+  background-color: white;
+  box-shadow: 0px 0px 10px rgb(197, 197, 197);
+  border-top-right-radius: 10px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  position: absolute;
+  top: 103px;
+  left: 347px;
+  z-index: 1;
+}
+.join-new-contact:hover{
+  background-color: rgb(51, 106, 255);
+  .profile-hover{
+      color: white !important;
+  }
+}
+
+/* contact request */
+
+.contact-request{
+  width: 90%;
+  margin: 0 auto;
+}
+/* .contact-stared:hover{
+  background-color: rgba(223, 223, 223, 0.2);
+} */
+.contact-req:hover{
+  background-color: rgba(223, 223, 223, 0.2);
+  .profile-hover{
+      color: white !important;
+  }
+}
+
+.contact-active{
+  background-color: rgb(51, 106, 255) !important;
+}
+.active-icon{
+  color: white !important;
+}
+
+/* contact request page */
+.contact-request-page{
+  width: 95%;
+  margin: 0 auto;
+}
+.contact-request-page-list{
+  width: 95%;
+  margin: 0 auto;
+}
+.contact-request-page p{
+  font-size: 16px;
+  font-weight: 800;
+}
+.contact-mail .main-mail{
+  font-size: 14px;
+  font-weight: bold;
+}
+.contact-mail .external{
+  margin-left: 5px;
+  font-size: 10px;
+  font-family: 400;
+  background-color: rgb(206, 206, 206);
+  padding: 2px;
+}
+.external-1{
+  margin-top: 2px;
+  margin-left: 5px;
+  font-size: 10px;
+  font-family: bold;
+  background-color: rgb(206, 206, 206);
+  padding: 5px;
+  height: 23px;
+}
+.contact-mail .secondary-mail{
+  margin-left: 5px;
+  font-size: 12px;
+}
+.contact-sent{
+  margin-top: 10px;
+  border: 1px solid grey;
+  padding: 10px;
+  width: 190px;
+  border-radius: 10px;
+}
+#received-contact{
+border: 1px solid grey;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+  width: 220px;
+}
+.received-contact-p{
+
+}
+.sentRequest {
+padding: 5px 10px;
+border: 1px solid grey;
+border-radius: 10px;
+
+}
+.accept-btn{
+background-color: rgb(51, 106, 255);
+color: white;
+padding:3px 10px;
+border-radius: 10px;
+border: none;
+outline: none;
+font-size: 14px;
+  font-weight: 600;
+}
+.accept-btn:hover{
+opacity: 0.8;
+}
+.decline-btn{
+background-color: white;
+color: black;
+padding: 3px 10px;
+border-radius: 10px;
+border: 1px solid grey;
+outline: none;
+font-size: 14px;
+  font-weight: 600;
+}
+.decline-btn:hover{
+background-color: rgb(224, 224, 224);
+}
+.receivedRequest{
+margin-left: 20px;
+border: 1px solid grey;
+padding: 5px 10px;
+border-radius: 10px;
+}
+.acceptedrequest{
+border: 1px solid grey;
+padding: 5px 10px;
+border-radius: 10px;
+}
+.addsentRequest{
+background-color: rgb(51, 106, 255) !important;
+color: white !important;
+}
+.setimage{
+  width:32px; height: 32px; position: absolute;
+  top: 4px;
+  left: 5px;
+}
+
+
+
+/* Chats */
+
+.allchats:hover{
+background-color: rgba(223, 223, 223, 0.2);
+.profile-hover{
+    color: white !important;
+}
+}
+
+/* chat box */
+
+.allchats-box{
+height: 81vh;
+overflow-y: scroll;
+overflow-x: hidden;
+}
+
+.chat-box{
+margin-top: -14px;
+}
+.chat-box-1{
+  margin-top: 10px !important;
+}
+.chat-box input{
+border: none;
+outline: none;
+border: 1px solid grey;
+border-radius: 10px;
+padding: 7px 10px;
+width: 95%;
+
+}
+.mychats{
+
+width: 97%;
+
+}
+.mymessage{
+  display: flex;
+  float: right;
+  width: 100%;
+  justify-content: flex-end;
+  margin-right: 15px;
+}
+.friendmessage{
+  display: flex;
+  float: left;
+  width: 100%;
+  justify-content: flex-start;
+  margin-left: 15px;
+}
+.right-one{
+  margin-right: 10px;
+}
+
+.scroll::-webkit-scrollbar {
+width: 4px;
+cursor: pointer;
+}
+
+/* Track */
+.scroll::-webkit-scrollbar-track {
+background: #ffffff;   
+cursor: pointer; 
+}
+
+/* Handle */
+.scroll::-webkit-scrollbar-thumb {
+background: #bdbdbd; 
+cursor: pointer;
+}
+
+/* Handle on hover */
+.scroll::-webkit-scrollbar-thumb:hover {
+background: #9c9c9c; 
+}
+
+.scroll-1::-webkit-scrollbar {
+width: 4px;
+cursor: pointer;
+}
+
+/* Track */
+.scroll-1::-webkit-scrollbar-track {
+
+  background-color: rgb(26, 26, 26);
+cursor: pointer; 
+}
+
+/* Handle */
+.scroll-1::-webkit-scrollbar-thumb {
+background: #bdbdbd; 
+cursor: pointer;
+}
+
+/* Handle on hover */
+.scroll-1::-webkit-scrollbar-thumb:hover {
+background: #9c9c9c; 
+}
+
+/* profile-details when hover */
+
+.hover-div{
+  width: 350px;
+  background-color: white;
+  box-shadow: 0px 0px 2px rgb(202, 202, 202);
+ z-index: 1;
+  padding: 30px;
+  border-radius: 10px;
+}
+.home-btn{
+  background-color: rgb(255, 197, 197);
+  padding:0 20px;
+  border-radius: 10px;
+}
+.contact-btn{
+  padding: 0 20px;
+  /* border-radius: 10px; */
+}
+.chatbtn{
+  border: none;
+  outline:none;
+  border: 1px solid grey;
+  background-color: rgb(255, 255, 255);
+  color: rgb(22, 22, 22);
+  padding: 7px 10px;
+  border-radius: 10px;
+}
+.chatbtn:active{
+  background-color: rgb(216, 216, 216);
+}
+.fa-ellipsis-h:hover{
+  color: rgb(0, 0, 0)
+}
+.about-page{
+  width: 170px;
+  background-color: white;
+  box-shadow: 0px 0px 5px grey;
+  z-index: 1;
+  position:absolute;
+  top: 100px;
+  right: 41px;
+}
+.hover-about{
+  margin-top: 10px;
+}
+.hover-about:hover{
+  background-color: rgb(51, 106, 255);
+  .profile-hover{
+    color: white !important;
+  }
+} 
+/* Clear chat history */
+
+.forchatpopup{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 1;
+}
+.forpopup{
+  width: 600px;
+  height: 240px;
+  background-color: white;
+  border-radius: 10px;
+  position: absolute;
+  top: 36%;
+  left: 30%;
+  z-index: 1
+}
+.cancel-btn:hover{
+  background-color: rgb(226, 220, 220) !important;
+}
+
+/* search */
+.forsearchtop{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(248, 248, 248, 0.5);
+  z-index: 1;
+}
+
+
+.forsearch{
+  width: 800px;
+  max-height: 800px;
+  border-radius: 20px;
+  background-color: white;
+  box-shadow: 0px 0px 5px rgb(194, 194, 194);
+  position: absolute;
+  top: 10px;
+  left: 100px;
+  z-index: 1;
+  padding: 12px;
+}
+.searcheditem{
+  padding: 2px 5px;
+  border-radius: 10px;
+}
+.searcheditem:hover{
+  background-color: rgb(238, 238, 238);
+}
+.closehover:hover{
+  color: rgb(219, 36, 36);
+  /* bordrgb(255, 8, 8)dius: 10px; */
+}
+
+.contactpage-items:hover{
+  background-color: rgb(235, 235, 235);
+}
+.span-icon{
+  color: white;
+  background-color: rgba(32, 32, 32, 0.2);
+}
+
+.forfiles:hover{
+  background-color: rgb(240, 240, 240);
+  border-radius: 10px;
+}

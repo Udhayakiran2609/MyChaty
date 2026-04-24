@@ -1,0 +1,82 @@
+.loginpage{
+    height: 100vh;
+    width: 100vw;
+}
+.login-zoom{
+    text-align: center;
+    padding-top: 20px;
+}
+.login-zoom h2{
+    color: rgb(51, 106, 255);
+}
+.login-form{
+    width: 50%;
+    margin: 60px auto 0;
+    text-align: center;
+}
+.login-form input{
+    width: 80%;
+    padding: 8px 5px;
+    margin: 10px;
+    border: 1px solid grey;
+   border-radius: 10px;
+   font-size: 14px;
+}
+.login-form input:focus{
+    outline: none !important;
+    border: 1px solid rgb(51, 106, 255) !important;
+}
+.login-form a{
+    margin-top: 10px;
+    background-color: rgb(51, 106, 255);
+    width: 80%;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+
+}
+
+.login-form a:hover{
+    background-color: rgb(51, 106, 255) !important;
+    color: white !important;
+}
+
+.checkbox-input{
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+}
+.checkbox-input input{
+    width: 18px;
+}
+.google-logins{
+    display: flex;
+    justify-content: space-between; 
+    width: 20%; 
+    text-align: center; 
+    margin: 0 auto;
+}
+.image-border{ 
+    width: 50px;
+    border: 1px solid rgb(236, 236, 236);
+    padding: 10px;
+    border-radius: 40%;
+}
+.image-border:hover{
+    background-color: rgb(236, 231, 231);
+    border: 1px solid rgb(168, 168, 168) !important;
+}
+.login-bottom{
+ padding-top: 100px;  
+ 
+}
+.backbtn:hover{
+    color: black !important;
+}
+
+.loading{
+    display: flex;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+}

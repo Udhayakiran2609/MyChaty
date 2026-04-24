@@ -1,0 +1,63 @@
+.childemail input{
+    width: 100%;
+    padding: 10px 5px;
+    border-radius: 10px;
+    border: 1px solid grey;
+    margin: 5px 0;
+}
+.childemail input:focus{
+    border: 1px solid rgb(51, 106, 255);
+    outline: none;
+}
+.errorborder{
+    border: 1px solid red;
+}
+.child-btns{
+    display: flex;
+    justify-content: flex-end;
+}
+#invite-btn{
+    background-color: rgb(51, 106, 255);
+    color: white;
+    padding:7px 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    margin-right: 20px;
+}
+#invite-btn:hover{
+    opacity: 0.8;
+}
+#cancel-btn{
+    background-color: white;
+    color: black;
+    padding: 5px 10px;
+    border-radius: 10px;
+    border: 1px solid grey;
+}
+#cancel-btn:hover{
+    background-color: rgb(224, 224, 224);
+}
+
+/* invitation sent */
+
+.sent-request{
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.sent-btn button{
+    background-color: rgb(51, 106, 255);
+    color: white;
+    padding:5px 30px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    margin-top: 10px;
+}
+.sent-btn button:hover{
+    opacity: 0.8;
+}

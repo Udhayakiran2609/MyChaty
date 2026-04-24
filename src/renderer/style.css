@@ -1,0 +1,15 @@
+
+@import url('../../node_modules/bootstrap/dist/css/bootstrap.min.css');
+@import url('../renderer/component/landingpage/landingpage.css');
+@import url('../renderer/component/loginpage/login.css');
+@import url('../renderer/component/registerpage/register.css');
+@import url('../renderer/component/friendrequestwindow/friendrequest.css');
+@import url('../renderer/component/mainpage/mainpage.css');
+
+p{
+    font-size: 14px;
+   
+}
+body{
+    overflow: hidden;
+}

@@ -1,0 +1,1747 @@
+<div style="display: flex; align-items: center; justify-content: center; height: 100vh; flex-direction: column;"
+  ng-mousemove="mouseenteredinwholediv()" ng-if="whendatacame">
+  <img src="../../assests/loading.gif" alt="">
+  <p style="color: grey; margin-top: 5px;">Connecting...</p>
+</div>
+
+<div style="user-select: none;" ng-mouseenter="mouseenteredinwholediv()" ng-if="whenalldatacame">
+  <!-- Nav bar -->
+  <nav class="nav-bar">
+    <div class="nav-bar-zoom">
+      <div class="nav-bar-search" ng-click="searchclicked()">
+        <i class="fa fa-search" style="color: rgb(153, 153, 153);"></i>
+        <p style="font-size: 14px; margin-top: -2px;">Search</p>
+      </div>
+      <div class="forsearchtop" ng-show="whensearchtrue">
+        <div class="forsearch">
+          <div style="display: flex; justify-content: space-around; align-items: center;">
+            <i class="fa fa-search"></i>
+            <input type="text" style="width: 90%; border: none; outline: none;" placeholder="Search"
+              ng-change="searchbox(searchitem)" ng-model="searchitem">
+            <i style="font-size: 24px;" ng-click="closesearch()">&times;</i>
+          </div>
+
+          <div>
+            <div style="width: 95%; margin: 10px auto; display: flex;">
+              <p class="sentRequest addsentRequest" ng-click="contactsearch()" style="border-radius: 20px;"><i
+                  class="fa fa-address-book" style="margin-right: 10px;"></i>Contacts</p>
+
+              <p class="receivedRequest" ng-click="messagesearch()" style="border-radius: 20px;"><i
+                  class="fa fa-comment" style="margin-right: 10px;"></i>Message</p>
+
+
+            </div>
+          </div>
+          <div style="overflow-y: scroll; max-height: 480px;" class="scroll">
+            <div class="searcheditem" style="display: flex; align-items: center;"
+              ng-repeat="filteredItems in filteredItems" ng-click="friends(filteredItems)" ng-if="whencontactsclicked">
+              <div ng-Style="{'background-color': '{{filteredItems.color}}'} "
+                style="width: 35px; height: 35px; border-radius: 20%; display: flex; align-items: center;justify-content: center;"
+                ng-click="profileDetails()">
+                <p
+                  style="color: white; font-size: 20px; font-weight: 900; margin-top: 13px; text-transform: capitalize;">
+                  {{filteredItems.name[0]}}</p>
+              </div>
+              <!-- <img src="../../assests/udhayakiran.jpg" alt="" style="width: 35px; height: 35px; border-radius: 50%;" ng-click="profileDetails()"> -->
+              <i class="" style="position: relative; top: -15px; left: -8px;"
+                ng-class="{'fa fa-circle available': filteredItems.status === 'Available' }"></i>
+              <i class="" style="position: relative; top: -15px; left: -8px;"
+                ng-class="{'fa fa-times-circle busy': filteredItems.status === 'Busy' }"></i>
+              <i class="" style="position: relative; top: -15px; left: -8px;"
+                ng-class="{'fa fa-minus-circle disturb': filteredItems.status === 'Do not disturb' }"></i>
+              <i class="" style="position: relative; top: -15px; left: -8px;"
+                ng-class="{'fa fa-building out-of-office': filteredItems.status === 'Out of office' }"></i>
+              <i class="" style="position: relative; top: -15px; left: -8px;"
+                ng-class="{'fa fa-clock-o away': filteredItems.status === 'Away' }"></i>
+
+              <div style=" margin-left: 2px; margin-top: 10px;">
+                <div style="display: flex;">
+                  <p
+                    style="text-transform: capitalize;margin-left: 5px; font-weight: 700;font-size: 16px; padding-top: 1px;">
+                    {{filteredItems.name}}</p><span class="external-1">EXTERNAL</span>
+
+                </div>
+
+
+              </div>
+            </div>
+          </div>
+
+          <div style="overflow-y: scroll; max-height: 480px;" class="scroll">
+            <div class="searcheditem scroll" style="display: flex; align-items: center; overflow-y: scroll;"
+              ng-repeat="filteredcontactitems in filteredcontactitems" ng-if="whenchatclicked">
+              <div ng-Style="{'background-color': '{{filteredcontactitems.color}}'} "
+                style="width: 35px; height: 35px; border-radius: 20%; display: flex; align-items: center;justify-content: center; background-color: green;"
+                ng-click="profileDetails()">
+                <p
+                  style="color: white; font-size: 20px; font-weight: 900; margin-top: 13px; text-transform: capitalize;">
+                  {{filteredcontactitems.name[0]}}</p>
+              </div>
+              <div>
+
+                <div style="margin-left: 10px; display: flex; padding-top: 20px;">
+                  <p style="font-weight: 600; height: 0px;"
+                    ng-if="filteredcontactitems.name == currentUser.firstname+currentUser.lastname">you</p>
+                  <p style="font-weight: 600; height: 0px;"
+                    ng-if="filteredcontactitems.name !== currentUser.firstname+currentUser.lastname">
+                    {{filteredcontactitems.name}}</p>
+                  <p style="height: 0px; margin-left: 10px;">{{filteredcontactitems.month}}
+                    {{filteredcontactitems.date}}, {{filteredcontactitems.time}} <span
+                      ng-if="current.hour>=12">PM</span><span ng-if="current.hour<12">AM</span></p>
+                </div>
+                <div style="margin-left: 10px; margin-top: 20px;">
+                  <p ng-if="filteredcontactitems.you !== undefined">{{filteredcontactitems.you}}</p>
+                  <p ng-if="filteredcontactitems.friendchat !== undefined">{{filteredcontactitems.friendchat}}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+
+      <!-- message search -->
+
+      <!-- <div class="forsearchtop" ng-if="messagefunctionclicked">
+      <div class="forsearch">
+        <div style="display: flex; justify-content: space-around; align-items: center;">
+          <i class="fa fa-search"></i>
+          <input type="text" style="width: 90%; border: none; outline: none;" placeholder="Search" ng-change="messagesearchbox(searchitem)" ng-model="searchitem">
+          <i style="font-size: 24px;" ng-click="closesearch()">&times;</i>
+        </div>
+
+        <div>
+          <div style="width: 95%; margin: 10px auto; display: flex;">
+            <p class="sentRequest addsentRequest" ng-click="contactsearch()" style="border-radius: 20px;"><i class="fa fa-address-book" style="margin-right: 10px;" ng-click="contactclicked()"></i>Contacts</p>
+       
+            <p class="receivedRequest" ng-click="messagesearch()" style="border-radius: 20px;"><i class="fa fa-comment" style="margin-right: 10px;" ng-click="messageclicked()"></i>Message</p>
+
+         
+      </div>
+        </div>
+
+      </div>
+  </div> -->
+
+
+      <div style="display: flex;justify-content: space-around; width: 200px; align-items: center; margin-top: 15px;">
+        <div class="chaticons" ng-click="teamchat()">
+          <i class="fa fa-comment teamchats active-team" style="color: grey;"></i>
+          <p style="font-size: 14px;" class="teamchats">Team chat</p>
+        </div>
+        <div class="contacticon" style="margin-top: 2px;" ng-click="contacts()">
+          <i class="fa fa-address-book contacticon" style="color: grey;"></i>
+          <p style="font-size: 14px;" class="contacticon">Contacts</p>
+        </div>
+      </div>
+    </div>
+    <div class="profile">
+      <i class="fa fa-bell" style="color: rgb(187, 187, 187); font-size: 20px; margin-right: 20px;"
+        ng-click="bellnotification()" id="bell"></i>
+      <i class="fa fa-circle" style="color: red; font-size: 10px; position: relative; left: -25px; top: -10px;"
+        ng-if="unreadmessages.length"></i>
+      <div style="position: relative;">
+        <div ng-Style="{'background-color': '{{currentUsercurrent.color}}'} "
+          style="width: 35px; height: 35px; border-radius: 20%; display: flex; align-items: center;justify-content: center;"
+          ng-click="profileDetails()">
+          <p style="color: white; font-size: 20px; font-weight: 900; margin-top: 13px; text-transform: capitalize;">
+            {{currentUsercurrent.firstname[0]}}</p>
+        </div>
+        <!-- <img src="../../assests/udhayakiran.jpg" alt="" style="width: 35px; height: 35px; border-radius: 50%;" ng-click="profileDetails()"> -->
+
+        <i class="" style="position: absolute; top: -3px; right: -5px;"
+          ng-class="{'fa fa-circle available': currentUser.status === 'Available' }"></i>
+        <i class="" style="position: absolute; top: -3px; right: -5px;"
+          ng-class="{'fa fa-times-circle busy': currentUser.status === 'Busy' }"></i>
+        <i class="" style="position: absolute; top: -3px; right: -5px;"
+          ng-class="{'fa fa-minus-circle disturb': currentUser.status === 'Do not disturb' }"></i>
+        <i class="" style="position: absolute; top: -3px; right: -5px;"
+          ng-class="{'fa fa-building out-of-office': currentUser.status === 'Out of office' }"></i>
+        <i class="" style="position: absolute; top: -3px; right: -5px;"
+          ng-class="{'fa fa-clock-o away': currentUser.status === 'Away' }"></i>
+      </div>
+    </div>
+  </nav>
+
+
+  <div
+    style="position: absolute; top: 0; left: 0; background-color:rgba(255, 255, 255, 0); width: 100vw; height: 100vh; z-index: 1;"
+    ng-show="whenbelliconclicked" ng-click="closenotification()">
+
+  </div>
+  <div ng-if="whenbelliconclicked" class="fornotification"
+    style="width: 450px; height: 94vh; border-radius: 10px; box-shadow: 0px 0px 5px rgb(182, 182, 182);z-index: 1; position: absolute; right: 10px; padding: 20px 10px; background-color: white;">
+    <div style="display: flex; justify-content: space-between; width: 90%; margin:0 auto 30px;">
+      <div>
+
+      </div>
+      <div style="    display: flex;
+      justify-content: space-around;
+      background-color: #d7d7d7;
+      border-radius: 10px;
+      width: 186px;
+      padding: 2px -1px;">
+        <div class="for-active" ng-click="unreadmsg()" id="unreadmsg" style="color: black;
+        border-radius: 29px;
+        padding: 0px 23px;">
+          Unread
+        </div>
+        <div ng-click="allmsg()" id="allmsg" style=" color: rgb(0, 0, 0);
+        border-radius: 29px;
+        padding: 0px 35px;">
+          All
+        </div>
+      </div>
+
+      <div ng-click="openmarkasread()">
+        <i class="fa fa-ellipsis-h"></i>
+      </div>
+
+    </div>
+    <div style="   position: fixed;
+  right: 50px;
+  top: 105px;
+  background: white;
+  box-shadow: 0px 0px 10px #bbb4b4; height: 40px;" ng-if="whenmarkasreadclicked">
+      <p style="    margin-top: 5px;
+    padding: 4px 13px;" class="readmsg" ng-click="markasread()">Mark all as read</p>
+    </div>
+
+    <div style="overflow-y: scroll; height: 80vh;" class="scroll" ng-if="whenunreadmsgclicked" ng-click="noti()">
+      <div ng-if="unreadmessages == undefined || unreadmessages.length ==0"
+        style="display: flex; height: 80vh; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+        <img src="../../assests/invitationsent.png" alt="" style="width: 100px; height: 100px;">
+        <p style="color: black;">You have no unread activity</p>
+        <p style="color: grey;">You will be notified when there is new activity</p>
+      </div>
+      <div style="display: flex; width: 90%; margin: 10px auto; align-items: center; padding: 10px; position: relative;"
+        ng-repeat="unreadmsg in unreadmessages" class="messageshover" ng-click="friends(unreadmsg)">
+        <div style="margin-left: 5px;">
+          <i class="fa fa-circle" style="color: rgb(0, 89, 255); font-size: 10px;"></i>
+        </div>
+        <div ng-Style="{'background-color': '{{unreadmsg.color}}'} "
+          style="width: 35px; height: 35px;margin-left: 10px; border-radius: 20%; display: flex; align-items: center;justify-content: center;"
+          ng-click="profileDetails()">
+          <p style="color: white; font-size: 20px; font-weight: 900; margin-top: 13px; text-transform: capitalize;">
+            {{unreadmsg.name[0]}}</p>
+        </div>
+        <div style="font-size: 14px; list-style: none; margin-left: 10px;">
+          <li><span style="text-transform: capitalize;">{{unreadmsg.name}}</span> direct messaged you</li>
+          <li><i class="fa fa-comment" style="color: grey;"></i> Chat | <span
+              style="text-transform: capitalize;">{{unreadmsg.name}}</span></li>
+          <li>{{unreadmsg.chat}}</li>
+        </div>
+        <div style="position: absolute; right: 10px;">
+          {{unreadmsg.time}} <span ng-if="unreadmsg.hour>=12">PM</span><span ng-if="unreadmsg.hour<12">AM</span>
+        </div>
+      </div>
+    </div>
+
+
+    <div ng-if="whenallmessageclicked" style="overflow-y: scroll; height: 80vh;" class="scroll" ng-click="noti()">
+      <div ng-if="allmessages == undefined ||  allmessages.length == 0"
+        style="display: flex; height: 80vh; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+        <img src="../../assests/invitationsent.png" alt="" style="width: 100px; height: 100px;">
+        <p style="color: black;">You have no message activity</p>
+        <p style="color: grey;">You will be notified when there is new activity</p>
+      </div>
+      <div style="display: flex; width: 90%; margin: 10px auto; align-items: center; padding: 10px; position: relative;"
+        ng-repeat="allmsg in allmessages" class="messageshover" ng-click="friends(allmsg)">
+        <div style="margin-left: 5px;">
+          <i class="fa fa-circle" style="color: rgb(0, 89, 255); font-size: 10px;" ng-if="allmsg.seen == false"></i>
+          <i class="fa fa-circle" style="color: transparent; font-size: 10px;" ng-if="allmsg.seen == true"></i>
+        </div>
+        <div ng-Style="{'background-color': '{{allmsg.color}}'} "
+          style="width: 35px; height: 35px;margin-left: 10px; border-radius: 20%; display: flex; align-items: center;justify-content: center;"
+          ng-click="profileDetails()">
+          <p style="color: white; font-size: 20px; font-weight: 900; margin-top: 13px; text-transform: capitalize;">
+            {{allmsg.name[0]}}</p>
+        </div>
+        <div style="font-size: 14px; list-style: none; margin-left: 10px;">
+          <li><span style="text-transform: capitalize;">{{allmsg.name}}</span> direct messaged you</li>
+          <li><i class="fa fa-comment" style="color: grey;"></i> Chat | <span
+              style="text-transform: capitalize;">{{allmsg.name}}</span></li>
+          <li>{{allmsg.chat}}</li>
+        </div>
+        <div style="position: absolute; right: 10px;">
+          {{allmsg.time}} <span ng-if="allmsg.hour>=12">PM</span><span ng-if="allmsg.hour<12">AM</span>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+  </div>
+
+
+  <!-- Profile dropdown menu -->
+  <div class="profile-dropdown" ng-show="dropdownprofile">
+    <div class="dropdown-background">
+      <div class="profile-data" style="padding: 10px;">
+        <div style="display: flex; justify-content: space-around;align-items: center; width: 90%; height: 50px;">
+          <div ng-Style="{'background-color': '{{currentUsercurrent.color}}'} "
+            style="width: 35px; height: 35px; border-radius: 20%; display: flex; align-items: center;justify-content: center;"
+            ng-click="profileDetails()">
+            <p style="color: white; font-size: 20px; font-weight: 900; margin-top: 13px; text-transform: capitalize;">
+              {{currentUsercurrent.firstname[0]}}</p>
+          </div>
+          <!-- <div>
+          <img src="../../assests/udhayakiran.jpg" alt="" style="width: 45px; height: 45px; border-radius: 30%;">
+        </div> -->
+          <div style="display: flex; align-items: center;flex-direction: column; margin-top: 15px;">
+            <h6 style="font-weight: 600; text-transform: capitalize;" class="profile-hover">
+              {{currentUser.firstname}}{{currentUser.lastname}}</h6>
+            <p style="font-size: 14px;" class="profile-hover">{{currentUser.email}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="profile-data dropdown">
+        <div style="display: flex; width: 85%; align-items: center; margin: 0 auto;">
+          <div class="dropdown-content">
+            <a href="#" ng-click="availablestatus()"><i class="fa fa-circle available"></i><span
+                style="color: black; margin-left: 10px; font-size: 14px;" id="span-hover"
+                class="available-text">Available</span></a>
+            <a href="#" ng-click="busystatus()"><i class="fa fa-times-circle busy"></i><span
+                style="color: black; margin-left: 10px; font-size: 14px;" id="span-hover"
+                class="busy-text">Busy</span></a>
+            <a href="#" ng-click="disturbstatus()"><i class="fa fa-minus-circle disturb"></i><span
+                style="color: black; margin-left: 10px; font-size: 14px;" id="span-hover" class="disturb-text">Do not
+                disturb</span></a>
+            <a href="#" ng-click="awaystatus()"><i class="fa fa-clock-o away"></i><span
+                style="color: black; margin-left: 10px; font-size: 14px;" id="span-hover"
+                class="away-text">Away</span></a>
+            <a href="#" ng-click="outofofficestatus()"><i class="fa fa-building out-of-office"></i><span
+                style="color: black; margin-left: 10px; font-size: 14px;" id="span-hover" class="out-of-office-text">Out
+                of office</span></a>
+          </div>
+          <!-- <i class="fa fa-clock-o away "></i> -->
+          <i class="" ng-class="{'fa fa-circle available': currentUser.status === 'Available' }"></i>
+          <i class="" ng-class="{'fa fa-times-circle busy': currentUser.status === 'Busy' }"></i>
+          <i class="" ng-class="{'fa fa-minus-circle disturb': currentUser.status === 'Do not disturb' }"></i>
+          <i class="" ng-class="{'fa fa-building out-of-office': currentUser.status === 'Out of office' }"></i>
+          <i class="" ng-class="{'fa fa-clock-o away': currentUser.status === 'Away'}"></i>
+          <p class="profile-hover" style="font-size: 14px; margin-top: 13px; margin-left: 20px;">{{currentUser.status}}
+          </p>
+          <i class="fa fa-angle-right profile-hover" style="position: fixed; right:50px;"></i>
+        </div>
+      </div>
+      <div class="profile-data" style="padding: 1px; width: 100%;" ng-click="signout()">
+        <div style="width: 85%; margin:  0 auto;">
+          <p class="profile-hover" style="margin-top: 13px;">Add Account</p>
+        </div>
+      </div>
+      <div class="profile-data" style="padding: 1px; width: 100%;" ng-click="signout()">
+        <div style="width: 85%; margin:  0 auto;">
+          <p class="profile-hover" style="margin-top: 13px;">Sign Out</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Chat page and friend list page -->
+
+  <div style="display: flex;" ng-click="closedropdown()" ng-show="chaticonclicked">
+
+    <div class="friend-list" style="position: relative;">
+      <div class="team-chat">
+        <div style="width: 100px; height: 60px; display: flex; align-items: center;">
+          <p style="color: white; font-size: 18px; font-weight: 600;">Team Chat</p>
+        </div>
+        <div class="plus-icon" ng-click="friendjoin()">
+          <i class="fa fa-plus" style="color: white;"></i>
+        </div>
+      </div>
+      <div class="contact-request">
+        <div style="display: flex; align-items: center; height: 35px; padding: 0 10px; border-radius: 10px;"
+          class="contact-req" ng-click="contactRequest()">
+          <i class="fa fa-address-book contact-icon" style="color: grey;"></i>
+          <p style="color: white; margin-top: 15px; margin-left: 10px; color: grey;" class="profile-hover contact-icon">
+            Contact Requests</p>
+          <p style="    background-color: #ff0303;
+                padding: 0px 7px;
+                position: absolute;
+                right: 17px;
+                margin-top: 16px;
+                border-radius: 50%;
+                color: white;" ng-if="currentUser.receiverequest.length + currentUser.unseenaccepted > 0">
+            {{currentUser.receiverequest.length + currentUser.unseenaccepted}}</p>
+        </div>
+      </div>
+      <hr style="color: grey;">
+      <div class="contact-request">
+        <div style="display: flex; align-items: center; height: 35px; padding: 0 10px; border-radius: 10px;"
+          ng-click="started()">
+          <i class="fa fa-caret-down" style="color: white; position: fixed;" id="starright"></i>
+          <i class="fa fa-star" style="color: white; margin-left:20px ;"></i>
+          <p style="font-size: 16px; font-weight: 600; color: white;  margin-top: 15px; margin-left: 20px;">Starred</p>
+        </div>
+      </div>
+      <div class="contact-request scroll-1" style="margin-top: 10px; overflow-y: scroll; max-height: 300px;"
+        ng-show="starredtrue">
+        <div style="display: flex; align-items: center; height: 35px; border-radius: 10px; margin-top: 5px;"
+          class="allchats" ng-class="{'contact-active': friendlist.name === activeitem }" ng-click="friends(friendlist)"
+          ng-repeat="friendlist in acceptedfriend" ng-if="friendlist.starred == true" ng-mouseenter="enteredindiv()">
+          <i ng-if="friendlist.blocked== undefined && friendlist.removed == undefined" class="status-icon"
+            ng-class="{'fa fa-circle available': friendlist.status === 'Available' }"></i>
+          <i ng-if="friendlist.blocked== undefined  && friendlist.removed == undefined" class="status-icon"
+            ng-class="{'fa fa-times-circle busy': friendlist.status === 'Busy' }"></i>
+          <i ng-if="friendlist.blocked== undefined  && friendlist.removed == undefined" class="status-icon"
+            ng-class="{'fa fa-minus-circle disturb': friendlist.status === 'Do not disturb' }"></i>
+          <i ng-if="friendlist.blocked== undefined  && friendlist.removed == undefined" class="status-icon"
+            ng-class="{'fa fa-building out-of-office': friendlist.status === 'Out of office' }"></i>
+          <i ng-if="friendlist.blocked== undefined  && friendlist.removed == undefined" class="status-icon"
+            ng-class="{'fa fa-clock-o away': friendlist.status === 'Away'}"></i>
+          <i class="status-icon fa fa-ban" ng-if="friendlist.blocked== true" style="color: red;"></i>
+          <i class="status-icon fa fa-circle"
+            ng-if="friendlist.blocked== 'you are blocked'  || friendlist.removed == true"
+            style="color: rgb(187, 187, 187);"></i>
+          <div ng-Style="{'background-color': '{{friendlist.color}}'} "
+            style="width: 25px; height: 25px; border-radius: 20%; display: flex; align-items: center;justify-content: center;"
+            ng-click="profileDetails()" ng-mouseenter="mouseentered(friendlist, $event)" ng-mouseleave="mouseleaved()">
+            <p style="color: white; font-size: 20px; font-weight: 600; margin-top: 13px; text-transform: capitalize;">
+              {{friendlist.name[0]}}</p>
+          </div>
+          <!-- <img src="{{friendlist.img}}" alt="" style="width: 25px; height: 25px; border-radius: 20%;"> -->
+          <p style="color: white; margin-top: 15px; margin-left: 10px; color: grey; text-transform: capitalize;"
+            class="profile-hover chat-name" ng-class="{'active-icon': friendlist.name === activeitem }">
+            {{friendlist.name}}</p>
+          <p style="    background-color: #ff0303;
+                padding: 0px 7px;
+                position: absolute;
+                right: 17px;
+                margin-top: 16px;
+                border-radius: 50%;
+                color: white;">{{friendlist.unseenmessage}}</p>
+        </div>
+      </div>
+
+
+
+
+      <div class="contact-request">
+        <div style="display: flex; align-items: center; height: 35px; padding: 0 10px; border-radius: 10px;"
+          ng-click="showchat()">
+          <i class="fa fa-caret-down" style="color: white; position: fixed;" id="caretright"></i>
+          <i class="fa fa-comments" style="color:white;  margin-left:20px ;"></i>
+          <p style="font-size: 16px; font-weight: 600; color: white;  margin-top: 15px; margin-left: 20px;">Chats</p>
+        </div>
+      </div>
+      <div class="contact-request scroll-1" style="margin-top: 10px; overflow-y: scroll; max-height: 325px;"
+        ng-show="chatistrue">
+        <div style="display: flex; align-items: center; height: 35px; border-radius: 10px; margin-top: 5px;"
+          class="allchats" ng-class="{'contact-active': friendlist.name === activeitem }" ng-click="friends(friendlist)"
+          ng-repeat="friendlist in acceptedfriend" ng-if="friendlist.starred == false" ng-mouseleave="mouseleaved()">
+          <i ng-if="friendlist.blocked== undefined &&  friendlist.removed == undefined" class="status-icon"
+            ng-class="{'fa fa-circle available': friendlist.status === 'Available' }"></i>
+          <i ng-if="friendlist.blocked== undefined  && friendlist.removed == undefined" class="status-icon"
+            ng-class="{'fa fa-times-circle busy': friendlist.status === 'Busy' }"></i>
+          <i ng-if="friendlist.blocked== undefined  && friendlist.removed == undefined" class="status-icon"
+            ng-class="{'fa fa-minus-circle disturb': friendlist.status === 'Do not disturb' }"></i>
+          <i ng-if="friendlist.blocked== undefined  && friendlist.removed == undefined" class="status-icon"
+            ng-class="{'fa fa-building out-of-office': friendlist.status === 'Out of office' }"></i>
+          <i ng-if="friendlist.blocked== undefined  && friendlist.removed == undefined" class="status-icon"
+            ng-class="{'fa fa-clock-o away': friendlist.status === 'Away'}"></i>
+          <i class="status-icon fa fa-ban" ng-if="friendlist.blocked== true" style="color: red;"></i>
+          <i class="status-icon fa fa-circle"
+            ng-if="friendlist.blocked== 'you are blocked'  || friendlist.removed == true"
+            style="color: rgb(187, 187, 187);"></i>
+          <div ng-Style="{'background-color': '{{friendlist.color}}'} "
+            style="width: 25px; height: 25px; border-radius: 20%; display: flex; align-items: center;justify-content: center;"
+            ng-click="profileDetails()" ng-mouseenter="mouseentered(friendlist, $event)" ng-mouseleave="mouseleaved()">
+            <p style="color: white; font-size: 20px; font-weight: 600; margin-top: 13px; text-transform: capitalize;">
+              {{friendlist.name[0]}}</p>
+          </div>
+          <!-- <img src="{{friendlist.img}}" alt="" style="width: 25px; height: 25px; border-radius: 20%;"> -->
+          <p style="color: #ffffff; margin-top: 15px; margin-left: 10px; color: grey; text-transform: capitalize;"
+            class="profile-hover chat-name" ng-class="{'active-icon': friendlist.name === activeitem }">
+            {{friendlist.name}}</p>
+          <p style="    background-color: #ff0303;
+              padding: 0px 7px;
+              position: absolute;
+              right: 17px;
+              margin-top: 16px;
+              border-radius: 50%;
+              color: white;">{{friendlist.unseenmessage}}</p>
+        </div>
+      </div>
+
+      <!-- Team chat dropdown -->
+      <div class="team-chat-join" ng-show="joinchattrue">
+        <div>
+          <div style="width: 80%; margin: 0 auto; padding-top: 10px;">
+            <p style="color: grey;">New</p>
+          </div>
+          <div style="padding: 5px 0;" class="join-new-contact">
+            <div style="width: 80%; margin: 0 auto;" ng-click="invitefriend()">
+              <i class="fa fa-user-circle-o profile-hover" style="color:rgb(59, 59, 59);"></i>
+              <span style="margin-left: 10px; font-size: 14px; color: rgb(59, 59, 59);position: relative;  top: -1px;"
+                class="profile-hover">Invite New Contact</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ng-if="whenhovertrue" -->
+
+      <div class="hover-div" style="position: absolute;" ng-if="whenhovertrue" ng-mouseenter="mouseenteredindiv()"
+        ng-mouseleave="mouseleavedindiv()" ng-style="tooltipStyle">
+        <i class="fa fa-angle-left" style="    position: relative;
+          top: 130px;
+          left: -39px;
+          color: white;
+          width: 21px;
+          height: 21px;
+          background-color: white;
+          transform: rotate(42deg);"></i>
+        <i class="fa fa-angle-left" style="    position: relative;
+          top: 98px;
+          left: -49px;
+          color: white;
+          width: 100px;
+          width: 21px;
+          height: 21px;
+          background-color: white;
+          transform: rotate(42deg);" ng-if="currentprofile.email !== currentactive && currentactive == undefined"></i>
+
+        <div style="display: flex;">
+          <div ng-Style="{'background-color': '{{currentprofile.color}}'} "
+            style="width: 100px; height: 100px; border-radius: 30%; display: flex; align-items: center;justify-content: center; background-color: red;"
+            ng-click="profileDetails()">
+            <p style="color: white; font-size: 60px; font-weight: 600; margin-top: 13px; text-transform: capitalize;">
+              {{name[0]}}</p>
+          </div>
+          <div style="margin-left: 20px;">
+            <h3 style="text-transform: capitalize;">{{name}}</h3>
+            <div style="display: flex;">
+              <div style="display: flex;">
+                <i style="margin-top: 3px;"
+                  ng-class="{'fa fa-circle available': currentprofile.status === 'Available' }"></i>
+                <i style="margin-top: 3px;"
+                  ng-class="{'fa fa-times-circle busy': currentprofile.status === 'Busy' }"></i>
+                <i style="margin-top: 3px;"
+                  ng-class="{'fa fa-minus-circle disturb': currentprofile.status === 'Do not disturb' }"></i>
+                <i style="margin-top: 3px;"
+                  ng-class="{'fa fa-building out-of-office': currentprofile.status === 'Out of office' }"></i>
+                <i style="margin-top: 3px;" ng-class="{'fa fa-clock-o away': currentprofile.status === 'Away'}"></i>
+                <p style="margin-left: 5px;">{{currentprofile.status}}</p>
+              </div>
+
+
+            </div>
+
+          </div>
+        </div>
+        <div style="width: 50%; margin: 10px auto 0;">
+          <div style="display: flex; justify-content: space-around; height: 24px; border-radius: 10px;">
+            <div class="home-btn" ng-click="homeBtn()" id="homebtn">
+              <p>Home</p>
+            </div>
+            <div class="contact-btn" ng-click="contactBtn()">
+              <p>Contact</p>
+            </div>
+          </div>
+        </div>
+        <p style="text-align: center; margin-top: 10px; color: grey;">{{time}}</p>
+        <hr style="color: grey;">
+        <div ng-if="whenhome">
+          <div ng-if="currentprofile.email !== currentactive || currentactive == undefined">
+            <button class="chatbtn" ng-click="friends(currentprofile)"><i class="fa fa-comment"
+                style="margin-right: 10px;"></i>Chat</button>
+          </div>
+
+          <div ng-if="currentprofile.blocked == true" style="margin-top: 20px;">
+
+            <p style="text-align: center;">You are aldready blocked <span
+                style="text-transform: capitalize;">{{currentprofile.name}}</span></p>
+          </div>
+          <div ng-if='currentprofile.blocked == "you are blocked" ' style="margin-top: 20px;">
+
+            <p style="text-align: center;">You are blocked by <span
+                style="text-transform: capitalize;">{{currentprofile.name}}</span> and cannot send or receive messages
+              from that person. </p>
+          </div>
+
+          <div class="chat-box" ng-if="currentprofile.removed == undefined && currentprofile.blocked == undefined">
+            <div style="margin-top: 20px;">
+              <input type="text" ng-model="messages" class="messageinput" placeholder="Send a quick chat message"
+                ng-click="friends2(currentprofile)">
+            </div>
+            <div style=" margin-top: -39px; margin-left: 95%;">
+              <button style="outline: none; border: none; background-color: white;" ng-click="sendingmessage(messages)"
+                ng-keypress="sendmessagepressed($event)" type="submit"><img src="../../assests/sendmessage.png"
+                  alt=""></button>
+            </div>
+          </div>
+        </div>
+        <div ng-if="whencontact" style="display: flex;">
+          <p style="color: grey;">Email</p><span
+            style="text-align: center; color: rgb(45, 45, 255); font-size: 14px; margin-left: 20px;">{{currentprofile.email}}</span>
+        </div>
+      </div>
+
+
+      <div class="hover-div" style="position: absolute;" ng-if="whenhovertrue2" ng-mouseenter="mouseenteredindiv2()"
+        ng-mouseleave="mouseleavedindiv()" ng-style="tooltipStyle">
+        <i class="fa fa-angle-left" style="position: relative; top: 130px;left: -36px; color: white;background: white; width: 21px;
+          height: 21px;
+          background-color: white;
+          transform: rotate(42deg);"></i>
+        <div style="display: flex;">
+          <div ng-Style="{'background-color': '{{currentprofile.color}}'} "
+            style="width: 100px; height: 100px; border-radius: 30%; display: flex; align-items: center;justify-content: center; background-color: red;"
+            ng-click="profileDetails()">
+            <p style="color: white; font-size: 60px; font-weight: 600; margin-top: 13px; text-transform: capitalize;">
+              {{name[0]}}</p>
+          </div>
+          <div style="margin-left: 20px;">
+            <h3 style="text-transform: capitalize;">{{name}}</h3>
+            <div style="display: flex;">
+              <div style="display: flex;">
+                <i style="margin-top: 3px;"
+                  ng-class="{'fa fa-circle available': currentprofile.status === 'Available' }"></i>
+                <i style="margin-top: 3px;"
+                  ng-class="{'fa fa-times-circle busy': currentprofile.status === 'Busy' }"></i>
+                <i style="margin-top: 3px;"
+                  ng-class="{'fa fa-minus-circle disturb': currentprofile.status === 'Do not disturb' }"></i>
+                <i style="margin-top: 3px;"
+                  ng-class="{'fa fa-building out-of-office': currentprofile.status === 'Out of office' }"></i>
+                <i style="margin-top: 3px;" ng-class="{'fa fa-clock-o away': currentprofile.status === 'Away'}"></i>
+                <p style="margin-left: 5px;">{{currentprofile.status}}</p>
+              </div>
+
+
+            </div>
+
+          </div>
+        </div>
+        <div style="width: 50%; margin: 10px auto 0;">
+          <div style="display: flex; justify-content: space-around; height: 24px; border-radius: 10px;">
+            <div class="home-btn" ng-click="homeBtn()" id="homebtn">
+              <p>Home</p>
+            </div>
+            <div class="contact-btn" ng-click="contactBtn()">
+              <p>Contact</p>
+            </div>
+          </div>
+        </div>
+        <p style="text-align: center; margin-top: 10px; color: grey;">{{time}}</p>
+        <hr style="color: grey;">
+        <div ng-if="whenhome">
+          <div ng-if="currentprofile.email !== currentactive || currentactive == undefined">
+            <button class="chatbtn" ng-click="friends(currentprofile)"><i class="fa fa-comment"
+                style="margin-right: 10px;"></i>Chat</button>
+          </div>
+
+          <div ng-if="currentprofile.blocked == true" style="margin-top: 20px;">
+
+            <p style="text-align: center;">You are aldready blocked <span
+                style="text-transform: capitalize;">{{currentprofile.name}}</span></p>
+          </div>
+          <div ng-if='currentprofile.blocked == "you are blocked" ' style="margin-top: 20px;">
+
+            <p style="text-align: center;">You are blocked by <span
+                style="text-transform: capitalize;">{{currentprofile.name}}</span> and cannot send or receive messages
+              from that person. </p>
+          </div>
+
+          <div class="chat-box" ng-if="currentprofile.removed == undefined && currentprofile.blocked == undefined">
+            <div style="margin-top: 20px;">
+              <input type="text" ng-model="message" class="messageinput" placeholder="Send a quick chat message"
+                ng-click="friends2(currentprofile)">
+            </div>
+            <div style=" margin-top: -39px; margin-left: 95%;">
+              <button style="outline: none; border: none; background-color: white;" ng-click="sendingmessage(message)"
+                ng-keypress="sendmessagepressed($event)" type="submit"><img src="../../assests/sendmessage.png"
+                  alt=""></button>
+            </div>
+          </div>
+        </div>
+        <div ng-if="whencontact" style="display: flex;">
+          <p style="color: grey;">Email</p><span
+            style="text-align: center; color: rgb(45, 45, 255); font-size: 14px; margin-left: 20px;">{{currentprofile.email}}</span>
+        </div>
+      </div>
+
+
+
+
+      <div class="hover-div" style="position: absolute;" ng-if="whenhovertrue1" ng-mouseenter="mouseenteredindiv1()"
+        ng-mouseleave="mouseleavedindiv()" ng-style="tooltipStyle">
+        <i class="fa fa-angle-left" style="    position: relative;
+          top: 130px;
+          left: 305px;
+          color: white;
+          background: white;
+          width: 21px;
+          height: 21px;
+          background-color: white;
+          transform: rotate(43deg);"></i>
+        <div style="display: flex;">
+          <div ng-Style="{'background-color': '{{currentprofile.color}}'} "
+            style="width: 100px; height: 100px; border-radius: 30%; display: flex; align-items: center;justify-content: center; background-color: red;"
+            ng-click="profileDetails()">
+            <p style="color: white; font-size: 60px; font-weight: 600; margin-top: 13px; text-transform: capitalize;">
+              {{name[0]}}</p>
+          </div>
+          <div style="margin-left: 20px;">
+            <h3 style="text-transform: capitalize;">{{name}}</h3>
+            <div style="display: flex;">
+              <div style="display: flex;">
+                <i style="margin-top: 3px;"
+                  ng-class="{'fa fa-circle available': currentprofile.status === 'Available' }"></i>
+                <i style="margin-top: 3px;"
+                  ng-class="{'fa fa-times-circle busy': currentprofile.status === 'Busy' }"></i>
+                <i style="margin-top: 3px;"
+                  ng-class="{'fa fa-minus-circle disturb': currentprofile.status === 'Do not disturb' }"></i>
+                <i style="margin-top: 3px;"
+                  ng-class="{'fa fa-building out-of-office': currentprofile.status === 'Out of office' }"></i>
+                <i style="margin-top: 3px;" ng-class="{'fa fa-clock-o away': currentprofile.status === 'Away'}"></i>
+                <p style="margin-left: 5px;">{{currentprofile.status}}</p>
+              </div>
+
+
+            </div>
+
+          </div>
+        </div>
+        <div style="width: 50%; margin: 10px auto 0;">
+          <div style="display: flex; justify-content: space-around; height: 24px; border-radius: 10px;">
+            <div class="home-btn" ng-click="homeBtn()" id="homebtn">
+              <p>Home</p>
+            </div>
+            <div class="contact-btn" ng-click="contactBtn()">
+              <p>Contact</p>
+            </div>
+          </div>
+        </div>
+        <p style="text-align: center; margin-top: 10px; color: grey;">{{time}}</p>
+        <hr style="color: grey;">
+        <div ng-if="whenhome">
+          <div ng-if="currentprofile.email !== currentactive || currentactive == undefined">
+            <button class="chatbtn" ng-click="friends(currentprofile)"><i class="fa fa-comment"
+                style="margin-right: 10px;"></i>Chat</button>
+          </div>
+
+          <div ng-if="currentprofile.blocked == true" style="margin-top: 20px;">
+
+            <p style="text-align: center;">You are aldready blocked <span
+                style="text-transform: capitalize;">{{currentprofile.name}}</span></p>
+          </div>
+          <div ng-if='currentprofile.blocked == "you are blocked" ' style="margin-top: 20px;">
+
+            <p style="text-align: center;">You are blocked by <span
+                style="text-transform: capitalize;">{{currentprofile.name}}</span> and cannot send or receive messages
+              from that person. </p>
+          </div>
+
+          <div class="chat-box" ng-if="currentprofile.removed == undefined && currentprofile.blocked == undefined">
+            <div style="margin-top: 20px;">
+              <input type="text" ng-model="message" class="messageinput" placeholder="Send a quick chat message"
+                ng-click="friends2(currentprofile)">
+            </div>
+            <div style=" margin-top: -39px; margin-left: 95%;">
+              <button style="outline: none; border: none; background-color: white;" ng-click="sendingmessage(message)"
+                ng-keypress="sendmessagepressed($event)" type="submit"><img src="../../assests/sendmessage.png"
+                  alt=""></button>
+            </div>
+          </div>
+        </div>
+        <div ng-if="whencontact" style="display: flex;">
+          <p style="color: grey;">Email</p><span
+            style="text-align: center; color: rgb(45, 45, 255); font-size: 14px; margin-left: 20px;">{{currentprofile.email}}</span>
+        </div>
+      </div>
+
+
+
+    </div>
+
+    <div ng-click="closedropdown1()" style="width: 100%; padding: 0 0 20px 20px;" id="forabout">
+
+      <div style="display: flex; justify-content: center; align-items: center; height: 80vh; flex-direction: column;"
+        ng-if="homepagetrue">
+        <img src="../../assests/mychaty500.png" alt="" style="width: 120px; height: 120px;">
+        <p style="font-weight: 500; font-size: 20px;">Welcome to Mychaty</p>
+      </div>
+
+      <div ng-show="contactrequesttrue">
+        <div class="contact-request-page">
+          <p>Contact Requests</p>
+        </div>
+        <hr>
+        <div style="width: 95%; margin: 0 auto; display: flex;">
+          <p class="sentRequest addsentRequest" ng-click="sentrequest()">Sent request</p>
+
+          <p class="receivedRequest" ng-click="receiverequest()">Received request</p><span>
+            <p
+              style="background-color: #ff0303; padding: 0 7px; position: relative;right: 11px;top: -9px;border-radius: 50%; color: white;">
+              {{currentUser.receiverequest.length}}</p>
+          </span>
+          <p class="acceptedrequest" ng-click="acceptedrequest()">Accepted friends</p><span>
+            <p ng-if="currentUser.unseenaccepted > 0"
+              style="background-color: #ff0303; padding: 0 7px; position: relative;right: 11px;top: -9px;border-radius: 50%; color: white;">
+              {{currentUser.unseenaccepted}}</p>
+          </span>
+
+        </div>
+
+        <div class="scroll" style="overflow-y: scroll; height: 800px;" ng-show="sentrequestclicked" id="scrollsent">
+          <div class="contact-request-page-list" style="margin-top: 20px;">
+            <div style="display: flex; margin-bottom: 15px; justify-content: space-between; "
+              ng-repeat="current in currentUser.sendrequest">
+              <div style="display: flex;">
+                <div ng-Style="{'background-color': '{{current.color}}'} "
+                  style="width: 40px; height: 40px; border-radius: 20%; display: flex; align-items: center;justify-content: center;"
+                  ng-click="profileDetails()">
+                  <p
+                    style="color: white; font-size: 20px; font-weight: 600; margin-top: 13px; text-transform: capitalize;">
+                    {{current.name[0]}}</p>
+                </div>
+                <!-- <div>
+                  <img src="../../assests/udhayakiran.jpg" alt="" style="width: 40px; height: 40px; border-radius: 10px;">
+                </div> -->
+                <div class="contact-mail" style="margin-left: 20px;">
+
+                  <span class="main-mail" style="text-transform: capitalize;"
+                    ng-if="current.name[current.name.length-1] !=='m' && current.name[current.name.length-2] !=='0' && current.name[current.name.length-3] !=='c'">{{current.name}}</span>
+                  <span class="main-mail"
+                    ng-if="current.name[current.name.length-1] =='m' && current.name[current.name.length-2] =='o' && current.name[current.name.length-3] =='c'">{{current.name}}</span>
+                  <span class="external">EXTERNAL</span><span class="secondary-mail">{{current.sended}}</span>
+
+                  <p class="contact-sent" ng-if="current.accepted == undefined">You sent a contact request</p>
+                  <!-- <p class="contact-sent" ng-if="current.accepted == 'accepted'">You sent a contact request</p> -->
+                  <!-- <p class="contact-sent" ng-if="accepted.sended !== current.email" ng-repeat="accepted in currentUser.acceptedfriend">You sent a contact request</p> -->
+
+                  <!-- <p  class="contact-sent" style="width: 232px;" ng-if="accepted.sended == current.email" ng-repeat="accepted in currentUser.acceptedfriend">Your invitation has been accepted</p> -->
+                  <p class="contact-sent" style="width: 232px;" ng-if="current.accepted == 'accepted'">Your invitation
+                    has
+                    been accepted</p>
+                </div>
+              </div>
+
+              <div>
+                <P>{{current.month}} {{current.date}}, {{current.time}} <span ng-if="current.hour>=12">PM</span><span
+                    ng-if="current.hour<12">AM</span></P>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="scroll" style="overflow-y: scroll; height: 800px;" ng-show="receiverequestclicked"
+          id="scrollreceived">
+          <div class="contact-request-page-list"
+            style="margin-top: 20px; display: flex; justify-content: space-between;"
+            ng-repeat="current in currentUser.receiverequest">
+
+            <div style="display: flex; margin-bottom: 15px;">
+              <div ng-Style="{'background-color': '{{current.color}}'} "
+                style="width: 40px; height: 40px; border-radius: 20%; display: flex; align-items: center;justify-content: center;"
+                ng-click="profileDetails()">
+                <p
+                  style="color: white; font-size: 20px; font-weight: 600; margin-top: 13px; text-transform: capitalize;">
+                  {{current.name[0]}}</p>
+              </div>
+              <!-- <div>
+                <img src="../../assests/udhayakiran.jpg" alt="" style="width: 40px; height: 40px; border-radius: 10px;">
+              </div> -->
+              <div class="contact-mail" style="margin-left: 20px;">
+                <span class="main-mail" style="text-transform: capitalize;">{{current.name}}</span><span
+                  class="external">EXTERNAL</span><span class="secondary-mail">{{current.request}}</span>
+                <div id="received-contact">
+                  <div class="received-contact-p">
+                    <p>You received a contact request</p>
+                  </div>
+                  <div style="width: 72%;margin: 0 auto;">
+                    <button class="accept-btn" ng-click="acceptfriend(current)">Accept</button>
+                    <button class="decline-btn" ng-click="declinefriend(current)">Decline</button>
+                  </div>
+
+                </div>
+
+
+              </div>
+
+            </div>
+            <div>
+              <P>{{current.month}} {{current.date}}, {{current.time}} <span ng-show="current.hour>=12">PM</span><span
+                  ng-if="current.hour<12">AM</span></P>
+            </div>
+
+
+          </div>
+        </div>
+
+
+        <div class="scroll" style="overflow-y: scroll; height: 800px;" ng-if="acceptedrequestclicked"
+          id="scrollaccepted">
+          <div class="contact-request-page-list"
+            style="margin-top: 20px; display: flex; justify-content: space-between;"
+            ng-repeat="current in currentUser.acceptedfriend">
+            <div style="display: flex; margin-bottom: 15px;" ng-if="current.accepted == 'currentuser'">
+              <div ng-Style="{'background-color': '{{current.color}}'} "
+                style="width: 40px; height: 40px; border-radius: 20%; display: flex; align-items: center;justify-content: center;"
+                ng-click="profileDetails()">
+                <p
+                  style="color: white; font-size: 20px; font-weight: 600; margin-top: 13px; text-transform: capitalize;">
+                  {{current.name[0]}}</p>
+              </div>
+              <!-- <div>
+              <img src="../../assests/udhayakiran.jpg" alt="" style="width: 40px; height: 40px; border-radius: 10px;">
+            </div> -->
+              <div class="contact-mail" style="margin-left: 20px;">
+                <span class="main-mail" style="text-transform: capitalize;">{{current.name}}</span><span
+                  class="external">EXTERNAL</span><span class="secondary-mail">{{current.request}}</span>
+                <div id="received-contact" style="width: 235px;">
+                  <div class="received-contact-p">
+                    <p>You accepted this contact request </p>
+                  </div>
+                  <div>
+                    <button class="accept-btn" ng-click="friends(current)" style="padding: 10px;">Start Chat</button>
+
+                  </div>
+
+                </div>
+
+
+              </div>
+
+            </div>
+
+
+            <div style="display: flex; margin-bottom: 15px;" ng-if="current.accepted == 'friend' ">
+              <div ng-Style="{'background-color': '{{current.color}}'} "
+                style="width: 40px; height: 40px; border-radius: 20%; display: flex; align-items: center;justify-content: center;"
+                ng-click="profileDetails()">
+                <p
+                  style="color: white; font-size: 20px; font-weight: 600; margin-top: 13px; text-transform: capitalize;">
+                  {{current.name[0]}}</p>
+              </div>
+              <!-- <div>
+              <img src="../../assests/udhayakiran.jpg" alt="" style="width: 40px; height: 40px; border-radius: 10px;">
+            </div> -->
+              <div class="contact-mail" style="margin-left: 20px;">
+                <span class="main-mail" style="text-transform: capitalize;">{{current.name}}</span><span
+                  class="external">EXTERNAL</span><span class="secondary-mail">{{current.request}}</span>
+                <div id="received-contact" style="width: 330px;">
+                  <div class="received-contact-p">
+                    <p>Your invitation has been accepted by this contact </p>
+                  </div>
+                  <div>
+                    <button class="accept-btn" ng-click="friends(current)" style="padding: 10px;">Start Chat</button>
+
+                  </div>
+
+                </div>
+
+
+              </div>
+
+            </div>
+
+
+
+            <div>
+              <P>{{current.month}} {{current.date}}, {{current.time}} <span ng-if="current.hour>=12">PM</span><span
+                  ng-if="current.hour<12">AM</span></P>
+            </div>
+          </div>
+        </div>
+
+
+
+
+      </div>
+      <div ng-if="friendstrue" style="width: 100%; margin: 0 auto;" ng-mousemove="enteredindiv()">
+        <div style="display: flex; justify-content: space-between;  border-bottom: 1px solid grey"
+          class="profile-name-top">
+          <div style="display: flex;align-items: center;">
+
+            <div ng-Style="friendcolor"
+              style="width: 36px; height: 36px; border-radius: 20%; display: flex; align-items: center;justify-content: center;"
+              ng-click="profileDetails()">
+              <p style="color: white; font-size: 20px; font-weight: 600; margin-top: 13px; text-transform: capitalize;">
+                {{friend.firstname[0]}}</p>
+            </div>
+            <!-- <div>
+          <img src="../../assests/udhayakiran.jpg" alt="" style="width: 36px; height: 36px; border-radius: 20%;">
+        </div> -->
+            <div style=" margin-left: 12px;">
+              <div style="display: flex;">
+                <i class="fa fa-star" style="color: rgb(192, 192, 192); margin-top: 13px;"
+                  ng-click="starclicked(friend)" ng-if="currentfriendname.starred==false"></i>
+                <i class="fa fa-star" style="color: rgb(255, 169, 56); margin-top: 13px;" ng-click="starremove(friend)"
+                  ng-if="currentfriendname.starred == true"></i>
+                <p style="text-transform: capitalize; padding-top: 10px; margin-left: 10px;">
+                  {{friend.firstname}}{{friend.lastname}}</p>
+
+              </div>
+
+              <div style="display: flex; margin-top: -18px;"
+                ng-if="currentfriendname.blocked == undefined && currentfriendname.removed == undefined">
+                <i ng-class="{'fa fa-circle available': friend.status === 'Available' }" style="margin-top: 3px;"></i>
+                <i ng-class="{'fa fa-times-circle busy': friend.status === 'Busy' }" style="margin-top: 3px;"></i>
+                <i ng-class="{'fa fa-minus-circle disturb': friend.status === 'Do not disturb' }"
+                  style="margin-top: 3px;"></i>
+                <i ng-class="{'fa fa-building out-of-office': friend.status === 'Out of office' }"
+                  style="margin-top: 3px;"></i>
+                <i ng-class="{'fa fa-clock-o away': friend.status === 'Away'}" style="margin-top: 3px;"></i>
+                <!-- <i class="fa fa-circle available" ></i> -->
+                <p style="margin-left: 5px;">{{friend.status}}</p>
+                <i class="fa fa-angle-right" style="margin-left: 5px; margin-top: 3px;" ng-click="showabout()"></i>
+              </div>
+
+
+              <div style="display: flex; margin-top: -18px;" ng-if="currentfriendname.blocked == true">
+                <i class="fa fa-ban" style="margin-top: 3px; color: red;"></i>
+                <p style="margin-left: 5px; color: red;">Blocked</p>
+              </div>
+
+              <div style="display: flex; margin-top: -18px;"
+                ng-if="currentfriendname.blocked == 'you are blocked' || currentfriendname.removed == true">
+                <i class="fa fa-circle" style="margin-top: 3px; color: rgb(168, 168, 168);"></i>
+                <p style="margin-left: 5px; color: rgb(168, 168, 168);">Offline</p>
+              </div>
+
+            </div>
+
+
+          </div>
+          <div style="position: relative;" ng-if="whenaboutchat">
+            <i class="fa fa-ellipsis-h" style=" padding: 25px 30px 0 0; color: grey;" ng-click="aboutpopup()"></i>
+          </div>
+        </div>
+
+        <!-- About chat -->
+        <div class="about-page" ng-if="aboutclicked">
+          <div class="hover-about" ng-click="showabout()">
+            <p style="color: black; margin-left: 10px; padding: 5px;" class="profile-hover">About Chat</p>
+          </div>
+          <div class="hover-about" ng-click="showclearchat()">
+            <p style="color: black; margin-left: 10px; padding: 5px;" class="profile-hover">Clear Chat History</p>
+          </div>
+          <div class="hover-about" ng-click="deletechat(friend)" ng-if="currentUser.email !== friend.email">
+            <p style="color: black; margin-left: 10px; padding: 5px;" class="profile-hover">Delete Chat</p>
+          </div>
+        </div>
+
+
+        <div class="forchatpopup" ng-if="whenclearchatclicked">
+          <div class="forpopup">
+            <nav style="display: flex; justify-content: space-between; padding: 0 0 0 10px; height: 20px;">
+              <p><img src="../../assests/zoom.png" alt="" style="width: 22px; height: 20px;">Mychaty</p>
+              <p style=" width: 20px; margin-top: 2px;" class="closehover fa fa-close" ng-click="cancelclearchat()"></p>
+            </nav>
+            <div style="width: 85%; margin: 20px auto 0;">
+              <p style="font-weight: 900; font-size: 24px;">Clear Chat History</p>
+              <p>All messages files, and other related information will be removed from only your view of this chat.
+                Other members will still have all their chat history. This action cannot be undone</p>
+              <div style="text-align: right;">
+                <button class="btn btn-danger" style="color: white; font-weight: 600; margin-right: 20px;"
+                  ng-click="clearchat(friend)">Clear Chat History</button>
+                <button class="btn cancel-btn" style="background-color: white; border: 1px solid grey;"
+                  ng-click="cancelclearchat()">Cancel</button>
+              </div>
+            </div>
+
+
+          </div>
+        </div>
+
+
+
+        <div class="forchatpopup" ng-if="whendeleteclicked">
+          <div class="forpopup">
+            <nav style="display: flex; justify-content: space-between; padding: 0 0 0 10px; height: 20px;">
+              <p><img src="../../assests/zoom.png" alt="" style="width: 22px; height: 20px;">Mychaty</p>
+              <p style=" width: 20px; margin-top: 2px;" class="closehover fa fa-close" ng-click="cancelclearchat()"></p>
+            </nav>
+            <div style="width: 85%; margin: 30px auto 0;">
+              <p style="font-weight: 900; font-size: 24px;">Delete <span
+                  style="text-transform: capitalize;">{{goingtodeletefriend.name}}</span></p>
+              <p>You will not able to contact <span style="text-transform: capitalize;">{{goingtodeletefriend.name}}.
+                  This action will also clear your chat history with <span
+                    style="text-transform: capitalize;">{{goingtodeletefriend.name}}</span></span></p>
+              <div style="text-align: right;">
+                <button class="btn btn-danger" style="color: white; font-weight: 600; margin-right: 20px;"
+                  ng-click="deletechat1(friend)">Delete</button>
+                <button class="btn cancel-btn" style="background-color: white; border: 1px solid grey;"
+                  ng-click="cancelclearchat()">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+
+        <div class="forchatpopup" ng-if="whenblockclicked">
+          <div class="forpopup">
+            <nav style="display: flex; justify-content: space-between; padding: 0 0 0 10px; height: 20px;">
+              <p><img src="../../assests/zoom.png" alt="" style="width: 22px; height: 20px;">Mychaty</p>
+              <p style=" width: 20px; margin-top: 2px;" class="closehover fa fa-close" ng-click="cancelclearchat()"></p>
+            </nav>
+            <div style="width: 85%; margin: 30px auto 0;">
+              <p style="font-weight: 900; font-size: 24px;">Block <span
+                  style="text-transform: capitalize;">{{goingtodeletefriend.name}}</span></p>
+              <p><span style="text-transform: capitalize;">{{goingtodeletefriend.name}} will not able to contact you. Do
+                  you want to block <span style="text-transform: capitalize;">{{goingtodeletefriend.name}}</span></span>
+              </p>
+              <div style="text-align: right; margin-top: 30px;">
+                <button class="btn btn-danger" style="color: white; font-weight: 600; margin-right: 20px;"
+                  ng-click="blockcontact1(friend)">Block Contact</button>
+                <button class="btn cancel-btn" style="background-color: white; border: 1px solid grey;"
+                  ng-click="cancelclearchat()">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+
+        <div class="allchats-box scroll" id="scrollBottom" ng-click="allchatbox()" ng-init="scrolldown()">
+          <div ng-repeat="chats in currentfriend"  ng-class="{'right-one': chats.you !== undefined }">
+            <!-- <div style="position: relative; lef"> -->
+            <div ng-if="chats.you !== undefined">
+              <p style="  position: relative; top: 10px; right: 40px; color: dimgrey;; text-align: right; margin-right: 10px;">You
+                {{chats.month}} {{chats.date}}, {{chats.year}}, {{chats.time}} <span
+                  ng-if="chats.hour>=12">PM</span><span ng-if="chats.hour<12">AM</span> </p>
+              <div style="display: flex; flex-direction: row-reverse; position: relative;">
+                <div ng-Style="{'background-color': '{{currentUsercurrent.color}}'} "
+                  style="width: 30px; height: 30px; border-radius: 20%; display: flex; align-items: center;justify-content: center;"
+                  ng-click="profileDetails()" ng-mouseenter="mouseentered1(currentUsercurrent, $event)"
+                  ng-mouseleave="mouseleaved()">
+                  <p
+                    style="color: white; font-size: 20px; font-weight: 600; margin-top: 13px; text-transform: capitalize;">
+                    {{currentUsercurrent.firstname[0]}}</p>
+                </div>
+                <!-- <p>{{chats}}</p> -->
+                <div ng-if="chats.filesimage !== true && chats.filesvideo !== true">
+                  <p
+                    style="margin-right: 10px; max-width: 700px; background-color: rgb(106 172 255); color: rgb(0, 0, 0); border-radius: 10px; padding: 6px 12px; font-size: 15px;">
+                    {{chats.you}}</p>
+                </div>
+
+                <div
+                  style="border: 1px solid rgb(224, 224, 224);padding: 14px 30px 14px 20px; display: flex; margin-right: 10px; background-color: rgb(106 172 255); border-radius: 10px;"
+                  ng-if="chats.filesimage == true && chats.filesvideo == undefined" ng-click="downloadimage(chats)">
+                  <img src="../../assests/download.png" style="    font-size: 14px;
+                    color: rgb(255, 255, 255);
+                    position: absolute;
+                    right: 41px;
+                    top: 5px;
+                    width: 17px;
+                    height: 17px;
+                    border-radius: 5px;
+                    background-color: rgba(255, 255, 255, 0.5);
+                    padding: 2px;">
+                  <img src="../../assests/photo.png" alt="" width="50px" height="50px"
+                    style="margin-top: 5px; margin-right: 10px;">
+
+                  <!-- <video src="{{chats.videourl}}" ng-if="chats.videourl !== undefined && chats.url == undefined" width="50px" height="50px" style="margin-top: 5px; margin-right: 10px;"></video> -->
+                  <div style="height: 66px; margin-left: 5px;">
+                    <p style="font-weight: 500; font-size: 16px;">{{chats.you}}</p>
+                    <p>{{chats.size[0]}}{{chats.size[1]}}{{chats.size[2]}}.{{chats.size[3]}}{{chats.size[4]}} KB</p>
+                  </div>
+
+                </div>
+
+
+
+                <div
+                  style="border: 1px solid rgb(224, 224, 224);padding: 14px 30px 14px 20px; display: flex; margin-right: 10px; background-color: rgb(106 172 255);  border-radius: 10px;"
+                  ng-if="chats.filesvideo == true && chats.filesimage == undefined" ng-click="downloadimage(chats)">
+                  <img src="../../assests/download.png" style="    font-size: 14px;
+                  color: rgb(255, 255, 255);
+                  position: absolute;
+                  right: 41px;
+                  top: 5px;
+                  width: 17px;
+                  height: 17px;
+                  border-radius: 5px;
+                  background-color: rgba(255, 255, 255, 0.5);;
+                  padding: 2px;">
+                  <img src="../../assests/video.gif" alt="" width="50px" height="50px"
+                    style="margin-top: 5px; margin-right: 10px;">
+                  <div style="height: 66px; margin-left: 5px;">
+                    <p style="font-weight: 500; font-size: 16px;">{{chats.you}}</p>
+                    <p>{{chats.size[0]}}{{chats.size[1]}}{{chats.size[2]}}.{{chats.size[3]}}{{chats.size[4]}} KB</p>
+                  </div>
+                </div>
+              </div>
+
+
+
+
+              <!-- <img src="../../assests/udhayakiran.jpg" alt="" style="width: 28px; height: 28px; border-radius: 20%;"> -->
+
+
+
+              <!-- </div> -->
+
+
+            </div>
+
+            <div ng-if="chats.friendchat !== undefined" class="mychats">
+              <!-- <div style="padding: 10px 0;" ng-if="currentfriendname.newmessage">
+            <p style="color: red; margin: 0 auto; width: 80%;">------------------------------------------------------------ New Message ------------------------------------------------------------</p>
+            </div> -->
+              <p style="position: relative; top: 10px; left: 40px; text-transform: capitalize; color: dimgrey;;">
+                {{currentfriendname.name}} {{chats.month}} {{chats.date}}, {{chats.year}}, {{chats.time}} <span
+                  ng-if="chats.hour>=12">PM</span><span ng-if="chats.hour<12">AM</span></p>
+              <div style="display: flex; position: relative;">
+                <div ng-Style="{'background-color': '{{friend.color}}'} "
+                  style="width: 30px; height: 30px; border-radius: 20%; display: flex; align-items: center;justify-content: center;"
+                  ng-click="profileDetails()" ng-mouseenter="mouseentered2(currentfriendname, $event)"
+                  ng-mouseleave="mouseleaved()">
+                  <p
+                    style="color: white; font-size: 20px; font-weight: 600; margin-top: 13px; text-transform: capitalize;">
+                    {{currentfriendname.name[0]}}</p>
+
+                </div>
+                <div ng-if="chats.filesimage !== true && chats.filesvideo !==true">
+                  <p
+                    style="margin-left: 10px; max-width: 700px; background-color: rgb(233, 242, 252); color: black; border-radius: 10px; padding: 6px 12px; font-size: 15px;">
+                    {{chats.friendchat}}</p>
+                </div>
+
+
+                <div ng-click="downloadimage(chats)"
+                  style="border: 1px solid rgb(224, 224, 224);padding: 14px 30px 14px 20px;background-color: rgb(233, 242, 252); border-radius: 10px; display: flex; width:300px; max-width: 500px; margin-left: 10px; position: relative;"
+                  ng-if="chats.filesimage == true && chats.filesimage !== undefined">
+                  <img src="../../assests/download.png" style="    font-size: 14px;
+                color: rgb(255, 255, 255);
+                position: absolute;
+                right: 8px;
+                top: 5px;
+                width: 17px;
+                height: 17px;
+                border-radius: 5px;
+                background-color: rgba(255, 255, 255, 0.5);;
+                padding: 2px;">
+                  <img src="../../assests/photo.png" alt="" width="50px" height="50px"
+                    style="margin-top: 5px; margin-right: 10px;">
+                  <div style="height: 66px; margin-left: 5px;">
+                    <p style="font-weight: 500; font-size: 16px;">{{chats.friendchat}}</p>
+                    <p>{{chats.size[0]}}{{chats.size[1]}}{{chats.size[2]}}.{{chats.size[3]}}{{chats.size[4]}} KB</p>
+                  </div>
+                </div>
+
+
+                <div ng-click="downloadimage(chats)"
+                  style="border: 1px solid rgb(224, 224, 224);padding: 14px 30px 14px 20px; background-color: rgb(233, 242, 252); border-radius: 10px; display: flex;position: relative; width:32%; margin-left: 10px;"
+                  ng-if="chats.filesvideo == true && chats.filesvideo !== undefined">
+                  <img src="../../assests/download.png" style="    font-size: 14px;
+                  color: rgb(255, 255, 255);
+                  position: absolute;
+                  right: 8px;
+                  top: 5px;
+                  width: 17px;
+                  height: 17px;
+                  background-color: rgba(255, 255, 255, 0.5);
+                  border-radius: 5px;
+                  padding: 2px;">
+                  <img src="../../assests/video.gif" alt="" width="50px" height="50px"
+                    style="margin-top: 5px; margin-right: 10px;">
+                  <div style="height: 66px; margin-left: 5px;">
+                    <p style="font-weight: 500; font-size: 16px;">{{chats.friendchat}}</p>
+                    <p>{{chats.size[0]}}{{chats.size[1]}}{{chats.size[2]}}.{{chats.size[3]}}{{chats.size[4]}} KB</p>
+                  </div>
+                </div>
+
+              </div>
+
+
+              <!-- <img src="../../assests/udhayakiran.jpg" alt="" style="width: 28px; height: 28px; border-radius: 20%;"> -->
+
+
+
+            </div>
+          </div>
+          <div ng-if="currentfriendname.newmessage !== undefined" ng-click="scroll()"
+            ng-if="currentfriendname.newmessage !== undefined">
+            <p style="width: 120px;
+            height: 28px;
+            justify-content: flex-end;
+            background-color: red;
+            text-align: center;
+            color: white;
+            position: fixed;
+            left: 91%;
+            bottom: 57px;
+            border-radius: 10px;
+            padding: 3px;">New message <i class="fa fa-angle-down"></i><span style="position: relative;  color: white; background-color: red; border-radius: 50%; padding:0px 5px; top: -35px;
+          left: 48px;">{{currentfriendname.newmessage}}</span></p>
+          </div>
+        </div>
+
+        <div ng-if="currentfriendname.removed == true">
+
+          <p style="text-align: center;">Add <span style="text-transform: capitalize;">{{currentfriendname.name}}</span>
+            to your contact to send a message. <span ng-click="addtocontact(currentfriendname)"
+              style="color: rgb(53 143 255); cursor: pointer;">Add to contact</span></p>
+        </div>
+
+
+        <div ng-if="currentfriendname.blocked == true">
+
+          <p style="text-align: center;">You are aldready blocked <span
+              style="text-transform: capitalize;">{{currentfriendname.name}}</span> and cannot send or receive messages
+            from that person. you can unblock <span
+              style="text-transform: capitalize;">{{currentfriendname.name}}.</span> <span
+              style="color: rgb(53 143 255);" ng-click="unblockuser(currentfriendname)">Unblock</span></p>
+        </div>
+        <div ng-if='currentfriendname.blocked == "you are blocked" '>
+
+          <p style="text-align: center;">You are blocked by <span
+              style="text-transform: capitalize;">{{currentfriendname.name}}</span> and cannot send or receive messages
+            from that person. </p>
+        </div>
+
+
+
+
+
+        <div class="chat-box" ng-if="currentfriendname.removed == undefined && currentfriendname.blocked == undefined"
+          style="position: relative;">
+          <img src="" alt="" id="setimage">
+          <!-- <video src="" id="setvideo" ng-if="whenvideotrue"></video> -->
+          <!-- <input type="file"   onchange="angular.element(this).scope().fileschanged(event)" ng-model="inputfile"> -->
+          <div class="toappendimg">
+
+            <input type="text" ng-model="messages" class="messageinput" placeholder="Message" id="whenchange"
+              ng-keypress="sendmessagepressed($event, messages)">
+
+            <input type="file" onchange="angular.element(this).scope().fileschanged(event)" ng-model="inputfile"
+              id="sendfile" style="display: none;">
+            <label for="sendfile" id="sendfile" style="position: relative;
+            right: 52px;
+            top: -2px;"><img src="../../assests/sendfile1.png" alt="" style="width: 32px; height: 32px;"></label>
+          </div>
+          <div style=" margin-top: -36px; margin-left: 95%;">
+            <button style="outline: none; border: none; background-color: white;" ng-click="sendingmessage(messages)"
+              type="submit"><img src="../../assests/sendmessage.png" alt=""></button>
+          </div>
+
+          <!-- <button ng-click="sendingmessage(messages)">send</button> -->
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div style="padding: 5px; width: 20%; border-left: 1px solid rgb(216, 216, 216);" ng-if="whenaboutpageclicked">
+      <div style="display: flex; justify-content: space-between; padding:0 17px;">
+        <p style="font-weight: 500; margin-top: 14px;">About page</p>
+        <p style="font-size: 27px;" ng-click="removeaboutpage()">&times;</p>
+      </div>
+      <div style="padding: 10px; margin-top: -10px;">
+        <div
+          style="display: flex; color: rgb(53 143 255);  height: 25px; align-items: center; border-radius: 10px; padding: 5px;"
+          class="hoversearch" ng-click="searchclicked()">
+          <i class="fa fa-search"></i>
+          <p style="margin-top: 15px; margin-left: 10px;">Search</p>
+        </div>
+        <div ng-if="friend.email !== currentUser.email">
+          <div
+            style="display: flex;height: 25px;  align-items: center; border-radius: 10px; padding: 5px; margin-top: 10px;"
+            ng-click="profileinfo()">
+            <i class="fa fa-caret-right" style="font-size: 12px; position: fixed;" id="profileinfo"></i>
+            <p style="margin-top: 15px; margin-left: 15px; font-size: 11px; font-weight: 500;">PROFILE INFO</p>
+          </div>
+
+          <div style="margin-left: 5px;" ng-if="whenprofileinfotrue">
+            <p style="font-weight: 500; font-size: 12px; margin-top: 15px;">EMAIL</p>
+            <p style="color: rgb(53 143 255); font-size: 12px;margin-top: -14px;">{{friend.email}}</p>
+            <hr>
+          </div>
+
+
+
+          <div
+            style="display: flex;height: 25px; align-items: center; border-radius: 10px; padding: 5px; margin-top: 10px;"
+            ng-click="filesinfo(currentfriendname)">
+            <i class="fa fa-caret-right" style="font-size: 12px; position: fixed;" id="filesinfo"></i>
+            <p style="margin-top: 15px; margin-left: 15px; font-size: 11px; font-weight: 500;">FILES</p>
+          </div>
+
+          <div style="overflow-y: scroll; max-height: 600px;" class="scroll" ng-if="whenfilesclicked">
+            <div style="padding:0px 5px; display: flex; align-items: center;" class="forfiles"
+              ng-repeat="filteredfiles in filteredfiles" ng-click="downloadimage(filteredfiles)">
+              <div>
+                <img src="../../assests/photo.png" alt="" style="width: 36px; height: 36px;"
+                  ng-if="filteredfiles.filesvideo == undefined">
+                <img src="../../assests/video.gif" alt="" style="width: 36px; height: 36px;"
+                  ng-if="filteredfiles.filesimage == undefined">
+              </div>
+              <div style="margin-left: 10px; display: flex; flex-direction: column; font-size: 14px;">
+                <span style="font-weight: 500;"
+                  ng-if="filteredfiles.filename.length < 12">{{filteredfiles.filename}}</span>
+                <span style="font-weight: 500;"
+                  ng-if="filteredfiles.filename.length > 12">{{filteredfiles.filename[0]}}{{filteredfiles.filename[1]}}{{filteredfiles.filename[2]}}{{filteredfiles.filename[3]}}{{filteredfiles.filename[4]}}{{filteredfiles.filename[5]}}{{filteredfiles.filename[6]}}{{filteredfiles.filename[7]}}{{filteredfiles.filename[8]}}{{filteredfiles.filename[9]}}{{filteredfiles.filename[10]}}{{filteredfiles.filename[11]}}{{filteredfiles.filename[12]}}{{filteredfiles.filename[13]}}{{filteredfiles.filename[0]}}{{filteredfiles.filename[14]}}{{filteredfiles.filename[15]}}{{filteredfiles.filename[16]}}{{filteredfiles.filename[17]}}....</span>
+                <span ng-if="filteredfiles.you == undefined"> {{currentfriendname.name}} {{filteredfiles.month}}
+                  {{filteredfiles.date}}, {{filteredfiles.year}}, {{filteredfiles.time}} <span
+                    ng-if="chats.hour>=12">PM</span><span ng-if="chats.hour<12">AM</span></span>
+                <span ng-if="filteredfiles.friendchat == undefined"> You {{filteredfiles.month}} {{filteredfiles.date}},
+                  {{filteredfiles.year}}, {{filteredfiles.time}} <span ng-if="chats.hour>=12">PM</span><span
+                    ng-if="chats.hour<12">AM</span></span>
+                <span>{{filteredfiles.size[0]}}{{filteredfiles.size[1]}}{{filteredfiles.size[2]}}.{{filteredfiles.size[3]}}{{filteredfiles.size[4]}}
+                  KB</span>
+              </div>
+            </div>
+          </div>
+
+
+          <div
+            style="display: flex;height: 25px;align-items: center; border-radius: 10px; padding: 5px; margin-top: 10px;"
+            ng-click="moreinfo()">
+            <i class="fa fa-caret-right" style="font-size: 12px;position: fixed;" id="moreinfo"></i>
+            <p style="margin-top: 15px; margin-left: 15px; font-size: 11px; font-weight: 500;">MORE OPTIONS</p>
+          </div>
+
+          <div style="margin-left: 18px; margin-top: 5px;" ng-if="moreinfotrue">
+            <p style="color: rgb(53 143 255); font-size: 14px; cursor: pointer;" ng-click="blockcontact(friend)"
+              ng-if="currentfriendname.blocked == undefined">Block Contact</p>
+            <p style="color: rgb(53 143 255); font-size: 14px; cursor: pointer;" ng-click="unblockuser(friend)"
+              ng-if="currentfriendname.blocked == true">Unblock Contact</p>
+            <p style="color: rgb(228, 51, 27); font-size: 14px; cursor: pointer;"
+              ng-if='currentfriendname.blocked == "you are blocked" '>You are blocked</p>
+            <p style="color: rgb(53 143 255); font-size: 14px; cursor: pointer;" ng-click="showclearchat()">Clear Chat
+              History</p>
+            <p style="color: rgb(228, 51, 27); font-size: 14px; cursor: pointer;" ng-click="deletechat(friend)">Delete
+              Contact</p>
+          </div>
+        </div>
+
+
+
+        <div ng-if="friend.email == currentUser.email">
+          <div
+            style="display: flex;height: 25px;  align-items: center; border-radius: 10px; padding: 5px; margin-top: 10px;"
+            ng-click="profileinfo()">
+            <i class="fa fa-caret-right" style="font-size: 12px; position: fixed;" id="profileinfo"></i>
+            <p style="margin-top: 15px; margin-left: 15px; font-size: 11px; font-weight: 500;">PROFILE INFO</p>
+          </div>
+
+          <div style="margin-left: 5px;" ng-if="whenprofileinfotrue">
+            <p style="font-weight: 500; font-size: 12px; margin-top: 15px;">EMAIL</p>
+            <p style="color: rgb(53 143 255); font-size: 12px;margin-top: -14px;">{{currentUser.email}}</p>
+            <hr>
+          </div>
+
+
+
+          <div
+            style="display: flex;height: 25px; align-items: center; border-radius: 10px; padding: 5px; margin-top: 10px;"
+            ng-click="filesinfo(currentUser.friends[0])">
+            <i class="fa fa-caret-right" style="font-size: 12px; position: fixed;" id="filesinfo"></i>
+            <p style="margin-top: 15px; margin-left: 15px; font-size: 11px; font-weight: 500;">FILES</p>
+          </div>
+
+
+          <div style="overflow-y: scroll; max-height: 600px;" class="scroll" ng-if="whenfilesclicked">
+            <div style="padding:0px 5px; display: flex; align-items: center;" class="forfiles"
+              ng-repeat="filteredfiles in filteredfiles" ng-click="downloadimage(filteredfiles)">
+              <div>
+                <img src="../../assests/photo.png" alt="" style="width: 36px; height: 36px;"
+                  ng-if="filteredfiles.filesvideo == undefined">
+                <img src="../../assests/video.gif" alt="" style="width: 36px; height: 36px;"
+                  ng-if="filteredfiles.filesimage == undefined">
+              </div>
+              <div style="margin-left: 10px; display: flex; flex-direction: column; font-size: 14px;">
+                <span style="font-weight: 500;"
+                  ng-if="filteredfiles.filename.length < 12">{{filteredfiles.filename}}</span>
+                <span style="font-weight: 500;"
+                  ng-if="filteredfiles.filename.length > 12">{{filteredfiles.filename[0]}}{{filteredfiles.filename[1]}}{{filteredfiles.filename[2]}}{{filteredfiles.filename[3]}}{{filteredfiles.filename[4]}}{{filteredfiles.filename[5]}}{{filteredfiles.filename[6]}}{{filteredfiles.filename[7]}}{{filteredfiles.filename[8]}}{{filteredfiles.filename[9]}}{{filteredfiles.filename[10]}}{{filteredfiles.filename[11]}}{{filteredfiles.filename[12]}}{{filteredfiles.filename[13]}}{{filteredfiles.filename[0]}}{{filteredfiles.filename[14]}}{{filteredfiles.filename[15]}}{{filteredfiles.filename[16]}}{{filteredfiles.filename[17]}}....</span>
+                <span ng-if="filteredfiles.you == undefined"> {{currentfriendname.name}} {{filteredfiles.month}}
+                  {{filteredfiles.date}}, {{filteredfiles.year}}, {{filteredfiles.time}} <span
+                    ng-if="chats.hour>=12">PM</span><span ng-if="chats.hour<12">AM</span></span>
+                <span ng-if="filteredfiles.friendchat == undefined"> You {{filteredfiles.month}} {{filteredfiles.date}},
+                  {{filteredfiles.year}}, {{filteredfiles.time}} <span ng-if="chats.hour>=12">PM</span><span
+                    ng-if="chats.hour<12">AM</span></span>
+                <span>{{filteredfiles.size[0]}}{{filteredfiles.size[1]}}{{filteredfiles.size[2]}}.{{filteredfiles.size[3]}}{{filteredfiles.size[4]}}
+                  KB</span>
+              </div>
+            </div>
+          </div>
+
+
+          <div
+            style="display: flex;height: 25px;align-items: center; border-radius: 10px; padding: 5px; margin-top: 10px;"
+            ng-click="moreinfo()">
+            <i class="fa fa-caret-right" style="font-size: 12px;position: fixed;" id="moreinfo"></i>
+            <p style="margin-top: 15px; margin-left: 15px; font-size: 11px; font-weight: 500;">MORE OPTIONS</p>
+          </div>
+
+          <div style="margin-left: 18px; margin-top: 5px;" ng-if="moreinfotrue">
+            <p style="color: rgb(53 143 255); font-size: 14px; cursor: pointer;" ng-click="showclearchat()">Clear Chat
+              History</p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Friend chats -->
+
+  </div>
+
+  <div ng-show="contacticonclicked">
+    <div style="display: flex; height: 94.8vh;">
+      <div class="" style="border-right: 1px solid rgb(207, 207, 207); width: 500px;">
+        <div style="display: flex; justify-content: flex-end; margin-right: 10px; margin-top: 10px;">
+          <div class="plus-icon" ng-click="friendcontactjoin()">
+            <i class="fa fa-plus" style="color: white;"></i>
+          </div>
+        </div>
+      
+        <!-- <div class="plus-icon-contacts" ng-click="friendcontactjoin()">
+          <i style="color: rgb(82, 82, 82);  border: 1px solid grey; display: flex; justify-content: flex-end; padding: 2px; border-radius: 10px;    height: 20px;margin-top: 10px; font-size: 12px; padding-top: 3px;"
+            class="fa fa-plus"></i>
+        </div> -->
+
+        <div class="team-chat-join-contacts" ng-show="joinchatcontacttrue">
+          <div>
+            <div style="width: 80%; margin: 0 auto; padding-top: 10px;">
+              <p style="color: grey;">New</p>
+            </div>
+            <div style="padding: 5px 0;" class="join-new-contact">
+              <div style="width: 80%; margin: 0 auto;" ng-click="invitefriend()">
+                <i class="fa fa-user-circle-o profile-hover" style="color:rgb(59, 59, 59);"></i>
+                <span style="margin-left: 10px; font-size: 14px; color: rgb(59, 59, 59);position: relative;  top: -1px;"
+                  class="profile-hover">Invite New Contact</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <p style="font-size: 17px; font-weight: 750;padding: 10px;">My Contacts</p>
+
+
+        <div style="padding: 0 15px;" ng-click="starreditems()" class="contactpage-items"
+          ng-class="{'contact-active': 'starred' === activecontact }">
+          <div style="display: flex; justify-content: space-between; color: rgb(0, 0, 0);"
+            ng-class="{'active-icon': 'starred' === activecontact }">
+            <div style="display: flex; margin-top: 10px;">
+              <i class="fa fa-caret-right" style="color: rgb(189, 189, 189); margin-top: 3px; position: fixed;"
+                id="starreddown"></i>
+              <p style="margin-left: 20px;">Starred</p>
+            </div>
+            <div style="margin-top: 10px;">
+              <p>{{starredlength}}</p>
+            </div>
+          </div>
+        </div>
+        <div style="width: 95%; margin: 0 auto;" ng-if="starredviewclicked">
+          <div ng-class="{'contact-active': contactlist.name === activecontact }"
+            style="display: flex; padding: 0px 5px; align-items: center; border-radius: 10px; margin-top: 5px;"
+            class="contactpage-items" ng-repeat="contactlist in currentUser.friends" ng-if="contactlist.starred == true"
+            ng-click="contactitemsview(contactlist)">
+            <div>
+              <div ng-style="{'background-color': contactlist.color}"
+                style="width: 35px; height: 35px; border-radius: 20%; display: flex; align-items: center;justify-content: center; "
+                ng-click="profileDetails()">
+                <p
+                  style="color: rgb(255, 255, 255); font-size: 20px; font-weight: 900; margin-top: 13px; text-transform: capitalize;">
+                  {{contactlist.name[0]}}</p>
+              </div>
+            </div>
+            <i style="position: relative; top: -15px; left: -8px;"
+              ng-class="{'fa fa-circle available': contactlist.status === 'Available' }"></i>
+            <i class="" style="position: relative; top: -15px; left: -8px;"
+              ng-class="{'fa fa-times-circle busy': contactlist.status === 'Busy' }"></i>
+            <i class="" style="position: relative; top: -15px; left: -8px;"
+              ng-class="{'fa fa-minus-circle disturb': contactlist.status === 'Do not disturb' }"></i>
+            <i class="" style="position: relative; top: -15px; left: -8px;"
+              ng-class="{'fa fa-building out-of-office': contactlist.status === 'Out of office' }"></i>
+            <i class="" style="position: relative; top: -15px; left: -8px;"
+              ng-class="{'fa fa-clock-o away': contactlist.status === 'Away' }"></i>
+            <div style="display: flex; margin-left: 10px; align-items: center; margin-top: 10px;">
+              <p style="margin-top: 5px; font-weight: 500; text-transform: capitalize;"
+                ng-class="{'active-icon': contactlist.name === activecontact }">{{contactlist.name}}</p><span
+                class="external-1" style="margin-top: -9px; padding: 2px; height: 19px;"
+                ng-class="{'span-icon': contactlist.name === activecontact }">EXTERNAL</span>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+
+        <div style=" padding: 0 15px;" class="contactpage-items"
+          ng-class="{'contact-active': 'contact' === activecontact }" ng-click="contactitems()">
+          <div style="display: flex; justify-content: space-between; color: black;"
+            ng-class="{'active-icon': 'contact' === activecontact}">
+            <div style="display: flex; margin-top: 10px;">
+              <i class="fa fa-caret-right" style="color: rgb(189, 189, 189); margin-top: 3px; position: fixed;"
+                id="contactdown"></i>
+              <p style="margin-left: 20px;">Contact</p>
+            </div>
+            <div style="margin-top: 10px;">
+              <p>{{externallength}}</p>
+            </div>
+
+          </div>
+        </div>
+
+
+
+
+        <div style="width: 95%; margin: 0 auto;" ng-if="contactviewclicked">
+          <div ng-class="{'contact-active': contactlist.name === activecontact }"
+            style="display: flex; padding: 0px 5px; align-items: center; border-radius: 10px; margin-top: 5px;"
+            class="contactpage-items" ng-repeat="contactlist in currentUser.friends"
+            ng-click="contactitemsview(contactlist)">
+            <div>
+              <div ng-style="{'background-color': contactlist.color}"
+                style="width: 35px; height: 35px; border-radius: 20%; display: flex; align-items: center;justify-content: center; "
+                ng-click="profileDetails()">
+                <p
+                  style="color: rgb(255, 255, 255); font-size: 20px; font-weight: 900; margin-top: 13px; text-transform: capitalize;">
+                  {{contactlist.name[0]}}</p>
+              </div>
+            </div>
+            <i style="position: relative; top: -15px; left: -8px;"
+              ng-class="{'fa fa-circle available': contactlist.status === 'Available' }"></i>
+            <i class="" style="position: relative; top: -15px; left: -8px;"
+              ng-class="{'fa fa-times-circle busy': contactlist.status === 'Busy' }"></i>
+            <i class="" style="position: relative; top: -15px; left: -8px;"
+              ng-class="{'fa fa-minus-circle disturb': contactlist.status === 'Do not disturb' }"></i>
+            <i class="" style="position: relative; top: -15px; left: -8px;"
+              ng-class="{'fa fa-building out-of-office': contactlist.status === 'Out of office' }"></i>
+            <i class="" style="position: relative; top: -15px; left: -8px;"
+              ng-class="{'fa fa-clock-o away': contactlist.status === 'Away' }"></i>
+            <div style="display: flex; margin-left: 10px; align-items: center; margin-top: 10px;">
+              <p style="margin-top: 5px; font-weight: 500; text-transform: capitalize;"
+                ng-class="{'active-icon': contactlist.name === activecontact }">{{contactlist.name}}</p><span
+                class="external-1" style="margin-top: -9px; padding: 2px; height: 19px;"
+                ng-class="{'span-icon': contactlist.name === activecontact }">EXTERNAL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+      <div style="width: 100%;" ng-click="contactpageclicked()">
+
+        <div style="display: flex; align-items: center; justify-content: center; height: 94vh; flex-direction: column;"
+          ng-if="openingcontactpage">
+          <img src="../../assests/contactpage.png" alt="" style="width: 100px; height: 100px;">
+          <p style="color: grey; margin-top: 10px;">View contact info by clicking a contact in the left panel</p>
+        </div>
+
+
+
+        <div style="position: absolute; width: 74%; padding: 50px 45px;" ng-if="whenfriendscontactclicked">
+
+          <div style="display: flex; padding: 0 10px;">
+            <div ng-Style="clickedcolor"
+              style="width: 100px; height: 100px; border-radius: 30%; display: flex; align-items: center;justify-content: center;"
+              ng-click="profileDetails()">
+              <p style="color: white; font-size: 60px; font-weight: 600; margin-top: 13px; text-transform: capitalize;">
+                {{clickedfriend.name[0]}}</p>
+            </div>
+            <div style="margin-left: 20px;">
+              <h3 style="text-transform: capitalize;">{{clickedfriend.name}}</h3>
+              <div style="display: flex;">
+                <div style="display: flex;">
+                  <i style="margin-top: 3px;"
+                    ng-class="{'fa fa-circle available': clickedfriend.status === 'Available' }"></i>
+                  <i style="margin-top: 3px;"
+                    ng-class="{'fa fa-times-circle busy': clickedfriend.status === 'Busy' }"></i>
+                  <i style="margin-top: 3px;"
+                    ng-class="{'fa fa-minus-circle disturb': clickedfriend.status === 'Do not disturb' }"></i>
+                  <i style="margin-top: 3px;"
+                    ng-class="{'fa fa-building out-of-office': clickedfriend.status === 'Out of office' }"></i>
+                  <i style="margin-top: 3px;" ng-class="{'fa fa-clock-o away': clickedfriend.status === 'Away'}"></i>
+                  <p style="margin-left: 5px;">{{clickedfriend.status}}</p>
+                </div>
+
+
+              </div>
+
+            </div>
+            <i class="fa fa-star" style="color: rgb(192, 192, 192); margin-left: 8px;"
+              ng-click="starclicked1(clickedfriend)" ng-if="clickedfriend.starred==false"></i>
+            <i class="fa fa-star" style="color: rgb(255, 169, 56); margin-left: 8px;"
+              ng-click="starremove1(clickedfriend)" ng-if="clickedfriend.starred == true"></i>
+          </div>
+          <div style="width: 50%; margin: 35px auto 10px;">
+            <div
+              style="display: flex; justify-content: space-around; height: 24px; border-radius: 10px;     width: 28%; margin: 0 auto;">
+              <div class="home-btn" ng-click="homeBtn()" id="homebtn">
+                <p>Home</p>
+              </div>
+              <div class="contact-btn" ng-click="contactBtn()">
+                <p>Contact</p>
+              </div>
+            </div>
+          </div>
+          <p
+            style="text-align: center; margin-top: 10px;color: #373535;  margin-left: 15px;     width: 70px;     background: #d6f0ff;  padding: 5px;  border-radius: 10px;">
+            {{time}}</p>
+
+          <div ng-if="whenhome">
+            <div style="    margin-left: 13px;
+          margin-top: 18px;">
+              <button class="chatbtn" ng-click="friends(clickedfriend)"><i class="fa fa-comment"
+                  style="margin-right: 10px;"></i>Chat</button>
+            </div>
+
+            <div ng-if="clickedfriend.blocked == true" style="margin-top: 20px;">
+
+              <p style="text-align: center;">You are aldready blocked <span
+                  style="text-transform: capitalize;">{{clickedfriend.name}}</span> and cannot send or receive messages
+                from that person.</p>
+            </div>
+            <div ng-if='clickedfriend.blocked == "you are blocked" ' style="margin-top: 20px;">
+
+              <p style="text-align: center;">You are blocked by <span
+                  style="text-transform: capitalize;">{{clickedfriend.name}}</span> and cannot send or receive messages
+                from that person. </p>
+            </div>
+            <div class="chat-box" ng-if="clickedfriend.removed == undefined && clickedfriend.blocked == undefined">
+              <div>
+                <input type="text" ng-model="message" class="messageinput" placeholder="Send a quick chat message"
+                  ng-click="friends1(clickedfriend)" style="margin-left: 10px; margin-top: 20px;">
+              </div>
+              <div style=" margin-top: -39px; margin-left: 96.1%;">
+                <button style="outline: none; border: none; background-color: white;" ng-click="sendingmessage(message)"
+                  ng-keypress="sendmessagepressed($event)" type="submit"><img src="../../assests/sendmessage.png"
+                    alt=""></button>
+              </div>
+            </div>
+          </div>
+          <div ng-if="whencontact" style="display: flex; margin-left: 15px">
+            <p style="color: grey;">Email</p><span
+              style="text-align: center; color: rgb(45, 45, 255); font-size: 14px; margin-left: 20px;">{{clickedfriend.email}}</span>
+          </div>
+        </div>
+
+
+
+      </div>
+    </div>
+  </div>
+
+
+</div>

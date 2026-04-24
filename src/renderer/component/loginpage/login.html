@@ -1,0 +1,61 @@
+<div class="loginpage" >
+    <div class="login-zoom">
+        <h2>Mychaty</h2>
+    </div>
+
+    <div class="login-form" ng-keypress="loginenter($event, email, password)">
+        <div style="position: relative;">
+            <input type="text" placeholder="Enter your email" ng-model="email" ng-change="loginemailchange(email)"><br>
+            <p style="color: red; position: absolute; top:48px; left: 43px;" ng-if="invalidloginemail">Invalid email</p>
+            <p style="color: red; position: absolute; top:48px; left: 43px;" ng-if="emptyemail">Please enter email</p>
+        </div>
+        <div style="position: relative; margin-top: 10px; margin-bottom: 10px;">
+            <input type="password" placeholder="Enter your password" ng-model="password" ng-change="loginpasswordchange(password)" style="position: relative;" id="password1">
+            <i class="fa fa-eye" style="    position: absolute;
+               right: 53px;
+    top: 21px;
+            font-size: 19px;" ng-click="hidelogpassword()" ng-if="whenhidelogpassword"></i>
+            <i class="fa fa-eye-slash" style="    position: absolute;
+               right: 53px;
+    top: 21px;
+            font-size: 19px;" ng-click="showlogpassword()" ng-if="whenshowlogpassword"></i>
+            <p style="color: red; position: absolute; top:48px; left: 43px;" ng-if="invalidloginpassword">Invalid password</p>
+            <p style="color: red; position: absolute; top:48px; left: 43px;" ng-if="emptypassword">Please enter password</p>
+        </div>
+       
+        <a class="btn" ng-click="login(email, password)" id="signin">Sign In</a>
+    </div>
+    <div  class="checkbox-input">
+        <input type="checkbox" id="checkbox">
+        <label for="checkbox" style="margin-left: 10px; font-size: 14px;">Keep me signed in</label>
+    </div>
+    <div style="text-align: center; margin-top: 15px; font-weight: 600; color: grey;">
+        <p>______________________________ <span>or sign in with</span> ______________________________</p>
+    </div>
+    <div  class="google-logins">
+        <!-- style="display: flex; justify-content: space-between; width: 20%; text-align: center; margin: 0 auto;" -->
+        <div>
+            <div class="image-border">
+                <img src="../../assests/google.png" alt="" style="width: 20px; height: 20px;">
+            </div>
+            <div>
+                <p style="font-size: 14px; padding-top: 4px;">Google</p>
+            </div>
+        </div>
+        <div>
+            <div class="image-border" style="margin-left: 8px;">
+                <img src="../../assests/facebook.png" alt="" style="width: 20px; height: 20px;">
+            </div>
+            <div>
+                <p style="font-size: 14px; padding-top: 4px;">facebook</p>
+            </div>
+        </div>
+        
+    </div>
+    <div style="width: 90%; display: flex; justify-content: space-between; margin: 0 auto;" class="login-bottom">
+        <a href="#" style="color: grey; font-size: 14px;" class="backbtn">Back</a>
+        <a href="#!register" style="font-size: 14px;">Sign Up</a>
+    </div>
+
+</div>
+

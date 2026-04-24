@@ -1,0 +1,56 @@
+.register-h3{
+    text-align: center;
+    padding-top: 40px;
+}
+.register-form{
+    padding-top: 30px;
+    width: 50%;
+    margin: 0 auto;
+}
+.register-form div{
+    padding: 10px 0;
+    width: 100%;
+    margin: 0 auto;
+}
+.register-form label{
+    font-size: 14px;
+}
+.register-form input{
+    width: 100%;
+    padding: 10px 5px;
+    margin: 0 auto;
+    border: 1px solid grey;
+   border-radius: 10px;
+   font-size: 14px;
+    
+}
+.register-form input:focus{
+    outline: none;
+    border: 1px solid rgb(51, 106, 255) !important;
+}
+.register-signup{
+    text-align: center;
+}
+.register-signup a{
+    background-color: rgb(51, 106, 255);
+    width: 100%;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    margin-top: -15px;
+}
+.register-signup a:hover{
+    background-color: rgb(51, 106, 255) !important;
+    color: white !important;
+}
+.register-back{
+    margin-left: 44px;
+    margin-top: 12px;
+}
+.register-back a{
+    color: grey;
+    font-size: 14px;
+}
+.register-back a:hover{
+    color: black;
+}
